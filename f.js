@@ -1,6 +1,6 @@
 let items=[
 {id:1,name:'دوربین عکاسی Canon',cat:'دیجیتال',price:180000,deposit:2000000,icon:'📷',owner:'سارا محمدی',rating:'۴.۹',vip:true,desc:'دوربین سالم و تمیز، مناسب پروژه‌های عکاسی. همراه با کیف و باتری اضافه.'},
-{id:2,name:'ماشین حساب مهندسی',cat:'آموزشی',price:35000,deposit:300000,icon:'🧮',owner:'علی رضایی',rating:'۵.۰',vip:false,desc:'ماشین حساب مهندسی سالم، مناسب امتحانات و کلاس‌ها.'},
+{id:2,name:'ماشین حساب مهندسی',cat:'آموزشی',price:35000,deposit:300000,icon:'🧮',owner:(window.rentikProfile&&window.rentikProfile.fullName)||'کاربر رنتیک',rating:'۵.۰',vip:false,desc:'ماشین حساب مهندسی سالم، مناسب امتحانات و کلاس‌ها.'},
 {id:3,name:'دریل شارژی',cat:'ابزار',price:90000,deposit:800000,icon:'🛠️',owner:'مهدی کریمی',rating:'۴.۸',vip:true,desc:'دریل شارژی به همراه دو باتری و سری‌های مختلف.'},
 {id:4,name:'راکت بدمینتون',cat:'ورزشی',price:50000,deposit:400000,icon:'🏸',owner:'نگار احمدی',rating:'۴.۷',vip:false,desc:'یک جفت راکت سالم، مناسب استفاده دانشجویی.'},
 {id:5,name:'تبلت طراحی',cat:'دیجیتال',price:120000,deposit:1200000,icon:'✍️',owner:'آرمان صالحی',rating:'۴.۹',vip:false,desc:'تبلت طراحی با قلم، مناسب طراحی و یادداشت‌برداری.'},
@@ -19,7 +19,7 @@ function completePayment(){if(!pendingAction)return;if(pendingAction.type==='ren
 function renderRentals(){let el=document.getElementById('rentalList');if(!rentals.length){el.className='empty';el.innerHTML='هنوز اجاره‌ای ثبت نکرده‌اید. از بازار کالا یک مورد انتخاب کنید.';return}el.className='';el.innerHTML=rentals.map(r=>`<div class="panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${r.item.icon} ${r.item.name}</h3><span class="muted">مدت: ${r.days} روز · وضعیت: ${r.status}</span></div><b style="color:var(--primary)">${money(r.total)}</b></div><div class="steps"><div class="step done"><b>پرداخت</b>ودیعه در امانت</div><div class="step ${r.before?'done':''}"><b>عکس قبل از تحویل</b>${r.before?'ثبت شده':'در انتظار ثبت'}</div><div class="step ${r.after?'done':''}"><b>عکس بعد از تحویل</b>${r.after?'ثبت شده':'در انتظار ثبت'}</div><div class="step"><b>تسویه ودیعه</b>پس از تأیید</div></div><div class="form-grid"><div class="field"><label>ثبت عکس قبل از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'before',this)"></div><div class="field"><label>ثبت عکس بعد از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'after',this)"></div></div><div class="notice gold">در صورت تأخیر، جریمه نمونه ${money(Math.ceil(r.item.price*.05))} به ازای هر روز تأخیر محاسبه می‌شود.</div><button class="btn btn-outline" onclick="finishRental(${r.id})">ثبت بازگشت کالا و درخواست آزادسازی ودیعه</button></div>`).join('')}
 function photoStep(id,step,input){if(!input.files.length)return;let r=rentals.find(x=>x.id===id);r[step]=true;toast('عکس در پیش‌نمایش ثبت شد.');renderRentals()}
 function finishRental(id){let r=rentals.find(x=>x.id===id);if(!r.before||!r.after){toast('برای تکمیل، عکس قبل و بعد از تحویل را ثبت کنید.');return}r.status='بازگشت ثبت شد؛ آماده بررسی ودیعه';renderRentals();toast('درخواست آزادسازی ودیعه ثبت شد.')}
-function addItem(){let name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),deposit=Number(document.getElementById('newDeposit').value);if(!name||!price||!deposit){toast('نام کالا، اجاره روزانه و ودیعه را کامل کنید.');return}let file=document.getElementById('newPhoto').files[0];let x={id:Date.now(),name,cat:document.getElementById('newCat').value,price,deposit,icon:'📦',owner:'علی رضایی',rating:'جدید',vip:false,desc:document.getElementById('newDesc').value||'آگهی جدید دانشجویی'};items.unshift(x);closeModal('addModal');renderItems();toast('آگهی با موفقیت ثبت شد.');['newName','newPrice','newDeposit','newDesc','newPhoto'].forEach(id=>document.getElementById(id).value='')}
+function addItem(){let name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),deposit=Number(document.getElementById('newDeposit').value);if(!name||!price||!deposit){toast('نام کالا، اجاره روزانه و ودیعه را کامل کنید.');return}let file=document.getElementById('newPhoto').files[0];let x={id:Date.now(),name,cat:document.getElementById('newCat').value,price,deposit,icon:'📦',owner:(window.rentikProfile&&window.rentikProfile.fullName)||'کاربر رنتیک',rating:'جدید',vip:false,desc:document.getElementById('newDesc').value||'آگهی جدید دانشجویی'};items.unshift(x);closeModal('addModal');renderItems();toast('آگهی با موفقیت ثبت شد.');['newName','newPrice','newDeposit','newDesc','newPhoto'].forEach(id=>document.getElementById(id).value='')}
 function selectPay(el){document.querySelectorAll('.pay-method').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');let c=document.getElementById('profileContent');let map={myads:'آگهی‌های ثبت‌شده شما در این بخش نمایش داده می‌شوند. برای ثبت آگهی از دکمه بالای صفحه استفاده کنید.',reviews:'<div class="notice green">★★★★★ سارا محمدی: تحویل به‌موقع و کالای کاملاً سالم. تجربه عالی!</div><div class="notice">★★★★☆ مهدی کریمی: ارتباط خوب و پاسخ‌گویی سریع.</div>',wallet:'<div class="stat"><strong>۰ تومان</strong><span>موجودی کیف پول نمایشی</span></div><p class="muted">تراکنش‌ها و بازگشت ودیعه پس از تأیید در این قسمت نمایش داده می‌شوند.</p>',security:'<div class="notice green">✓ تأیید هویت دانشگاهی<br>✓ ودیعه امانی تا پایان اجاره<br>✓ ثبت مستندات تصویری قبل و بعد از تحویل<br>✓ امتیازدهی دوطرفه پس از تکمیل اجاره</div>'};c.innerHTML=map[b.dataset.tab]}));
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
@@ -67,7 +67,7 @@ addItem=function(){
  if(!name||!price||!deposit){toast('نام کالا، اجاره روزانه و ودیعه را کامل کنید.');return}
  var file=document.getElementById('newPhoto').files[0];
  var finish=function(d){
-  items.unshift({id:Date.now(),name:name,cat:document.getElementById('newCat').value,price:price,deposit:deposit,icon:d?photoTag(d):'📦',owner:'علی رضایی',rating:'جدید',vip:false,desc:document.getElementById('newDesc').value||'آگهی جدید دانشجویی'});
+  items.unshift({id:Date.now(),name:name,cat:document.getElementById('newCat').value,price:price,deposit:deposit,icon:d?photoTag(d):'📦',owner:(window.rentikProfile&&window.rentikProfile.fullName)||'کاربر رنتیک',rating:'جدید',vip:false,desc:document.getElementById('newDesc').value||'آگهی جدید دانشجویی'});
   closeModal('addModal');
   filter='همه';document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c.dataset.cat==='همه')});
   document.getElementById('searchInput').value='';sortMode='default';var ss=document.getElementById('sortSelect');if(ss)ss.value='default';
@@ -164,3 +164,164 @@ renderItems();
  enhanceFiles();
  window.renderItems();
 })();
+
+/* پروفایل کاربر: ایجاد، ویرایش و ذخیره محلی */
+(function(){
+ const PROFILE_KEY='rentik_user_profile_v1';
+ let profile={};
+ try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')||{}}catch(e){profile={}}
+ window.rentikProfile=profile;
+ const profileSection=document.getElementById('profile');
+ if(!profileSection)return;
+ const head=profileSection.querySelector('.profile-head');
+ const stats=profileSection.querySelector('.stats');
+ const tabs=profileSection.querySelector('.profile-tabs');
+ const content=document.getElementById('profileContent');
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function avatar(){return profile.photo?'<img src="'+profile.photo+'" alt="تصویر پروفایل" style="width:100%;height:100%;object-fit:cover;border-radius:24px">':esc((profile.fullName||'').trim().charAt(0)||'؟')}
+ function render(){
+  head.innerHTML='<div class="big-avatar" id="profileAvatar">'+avatar()+'</div><div style="flex:1;min-width:0"><h2 style="margin:0 0 6px">'+(profile.fullName?esc(profile.fullName):'پروفایل کاربری شما')+'</h2><div class="muted">'+(profile.university?esc(profile.university):'نام دانشگاه ثبت نشده')+(profile.faculty?' · '+esc(profile.faculty):'')+'</div>'+(profile.phone?'<div class="muted" style="margin-top:5px">📞 '+esc(profile.phone)+'</div>':'')+'</div><button class="btn btn-primary" id="editProfileBtn">'+(profile.fullName?'ویرایش پروفایل':'ساخت پروفایل')+'</button>';
+  document.getElementById('editProfileBtn').onclick=openProfileForm;
+  stats.style.display=profile.fullName?'grid':'none';
+  if(!profile.fullName){content.innerHTML='<div class="empty"><div style="font-size:42px">👤</div><h3>هنوز پروفایلی نساخته‌اید</h3><p>برای ثبت آگهی با نام خودتان و مدیریت بهتر فعالیت‌ها، پروفایل کاربری‌تان را بسازید.</p><button class="btn btn-primary" onclick="openProfileForm()">＋ ساخت پروفایل کاربری</button></div>';}
+  else if(document.querySelector('.tab.active')?.dataset.tab==='myads')content.innerHTML=myAdsHtml();
+ }
+ function openProfileForm(){
+  let modal=document.getElementById('profileEditModal');
+  if(!modal){modal=document.createElement('div');modal.id='profileEditModal';modal.className='modal-back';modal.innerHTML='<div class="modal"><div class="modal-head"><h3 id="profileModalTitle">ساخت پروفایل کاربری</h3><button class="close" type="button" onclick="closeModal(\'profileEditModal\')">×</button></div><form id="profileForm"><div class="form-grid"><div class="field"><label for="pfName">نام و نام خانوادگی *</label><input id="pfName" required maxlength="70" placeholder="مثلاً سارا محمدی"></div><div class="field"><label for="pfPhone">شماره موبایل</label><input id="pfPhone" inputmode="tel" maxlength="15" placeholder="09xxxxxxxxx"></div><div class="field"><label for="pfUniversity">دانشگاه</label><input id="pfUniversity" maxlength="100" placeholder="نام دانشگاه"></div><div class="field"><label for="pfFaculty">دانشکده / رشته</label><input id="pfFaculty" maxlength="100" placeholder="مثلاً مهندسی کامپیوتر"></div><div class="field full"><label for="pfStudent">شماره دانشجویی (اختیاری)</label><input id="pfStudent" maxlength="30"></div><div class="field full"><label for="pfBio">درباره من</label><textarea id="pfBio" rows="3" maxlength="350" placeholder="چند خط درباره خودتان..."></textarea></div><div class="field full"><label for="pfPhoto">عکس پروفایل (اختیاری)</label><input id="pfPhoto" type="file" accept="image/*"></div></div><div class="notice">اطلاعات پروفایل در همین مرورگر ذخیره می‌شود و به سرور ارسال نمی‌شود.</div><div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit" style="flex:1">ذخیره پروفایل</button><button class="btn btn-light" type="button" onclick="closeModal(\'profileEditModal\')">انصراف</button></div></form></div>';
+   document.body.appendChild(modal);
+   modal.querySelector('form').addEventListener('submit',saveProfile);
+   modal.addEventListener('mousedown',e=>{if(e.target===modal)closeModal('profileEditModal')});
+  }
+  ['Name','Phone','University','Faculty','Student','Bio'].forEach((key,i)=>{let ids=['pfName','pfPhone','pfUniversity','pfFaculty','pfStudent','pfBio'];let keys=['fullName','phone','university','faculty','studentId','bio'];document.getElementById(ids[i]).value=profile[keys[i]]||''});
+  document.getElementById('profileModalTitle').textContent=profile.fullName?'ویرایش پروفایل':'ساخت پروفایل کاربری';
+  document.getElementById('pfPhoto').value='';openModal('profileEditModal');
+ }
+ function saveProfile(e){
+  e.preventDefault();
+  const get=id=>document.getElementById(id).value.trim();
+  const next={fullName:get('pfName'),phone:get('pfPhone'),university:get('pfUniversity'),faculty:get('pfFaculty'),studentId:get('pfStudent'),bio:get('pfBio'),photo:profile.photo||''};
+  if(!next.fullName){toast('نام و نام خانوادگی را وارد کنید.');return}
+  const file=document.getElementById('pfPhoto').files[0];
+  const finish=()=>{try{localStorage.setItem(PROFILE_KEY,JSON.stringify(next));profile=next;window.rentikProfile=profile;closeModal('profileEditModal');render();toast('پروفایل با موفقیت ذخیره شد.');}catch(err){toast('ذخیره‌سازی ناموفق بود؛ حجم عکس را کمتر کنید.')}};
+  if(file){if(!file.type.startsWith('image/')){toast('لطفاً یک فایل تصویری انتخاب کنید.');return}readImage(file,data=>{next.photo=data||'';finish()})}else finish();
+ }
+ window.openProfileForm=openProfileForm;
+ const oldMyAds=window.myAdsHtml;
+ window.myAdsHtml=function(){let name=profile.fullName||'کاربر رنتیک';let mine=items.filter(x=>x.owner===name);if(!mine.length)return '<div class="empty">هنوز آگهی‌ای ثبت نکرده‌اید. از دکمه «ثبت آگهی» بالای صفحه شروع کنید.</div>';return '<div class="grid">'+mine.map(x=>'<article class="card"><div class="item-img">'+x.icon+'</div><div class="card-body"><h3>'+esc(x.name)+'</h3><p class="price">'+money(x.price)+' <small>/ روز</small></p></div></article>').join('')+'</div>'};
+ const originalAdd=window.addItem;
+ window.addItem=function(){if(!profile.fullName){toast('ابتدا پروفایل کاربری خود را بسازید.');showPage('profile');openProfileForm();return}originalAdd()};
+ render();
+})();
+
+/* ===== تقویم رزرو و جلوگیری از تداخل اجاره ===== */
+const RENTIK_RENTALS_KEY='rentik_rentals_v2';
+try {
+  const savedRentals=JSON.parse(localStorage.getItem(RENTIK_RENTALS_KEY)||'[]');
+  if(Array.isArray(savedRentals)) rentals=savedRentals;
+} catch(e) { rentals=[]; }
+function saveRentals(){
+  try{localStorage.setItem(RENTIK_RENTALS_KEY,JSON.stringify(rentals));}
+  catch(e){toast('فضای ذخیره‌سازی مرورگر پر است؛ اطلاعات این نشست ممکن است باقی نماند.');}
+}
+function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dateFromKey(s){const p=String(s||'').split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):null}
+function addDaysKey(key,n){const d=dateFromKey(key);d.setDate(d.getDate()+n);return dateKey(d)}
+function todayKey(){return dateKey(new Date())}
+function rentalIsActive(r){return r&&r.startDate&&r.endDate&&!String(r.status||'').includes('بازگشت ثبت شد')}
+function itemBookedDates(itemId){const set=new Set();rentals.forEach(r=>{
+  if(!rentalIsActive(r)||Number(r.item&&r.item.id)!==Number(itemId))return;
+  let d=r.startDate,guard=0;while(d<r.endDate&&guard++<370){set.add(d);d=addDaysKey(d,1)}
+});return set}
+let calendarMonth=new Date();calendarMonth.setDate(1);
+let chosenStartDate='';
+function renderBookingCalendar(){
+ const host=document.getElementById('bookingCalendar');if(!host||!selectedItem)return;
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+1)%7;
+ const daysInMonth=new Date(y,m+1,0).getDate(),booked=itemBookedDates(selectedItem.id),week=['ش','ی','د','س','چ','پ','ج'];
+ const title=first.toLocaleDateString('fa-IR',{year:'numeric',month:'long'});
+ let cells=week.map(x=>`<div class="rentik-weekday">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)cells+='<div class="rentik-day empty-day"></div>';
+ for(let n=1;n<=daysInMonth;n++){
+  const d=new Date(y,m,n),key=dateKey(d),past=key<todayKey(),busy=booked.has(key),disabled=past||busy;
+  const selected=chosenStartDate===key;
+  cells+=`<button type="button" class="rentik-day ${busy?'is-booked':''} ${past?'is-past':''} ${selected?'is-selected':''}" ${disabled?'disabled':''} data-date="${key}" aria-label="${key}${busy?' رزرو شده':''}">${n}</button>`;
+ }
+ host.innerHTML=`<div class="rentik-cal-head"><button type="button" id="calPrev" aria-label="ماه قبل">‹</button><strong>${title}</strong><button type="button" id="calNext" aria-label="ماه بعد">›</button></div><div class="rentik-cal-grid">${cells}</div><div class="rentik-legend"><span><i class="free-dot"></i> آزاد</span><span><i class="busy-dot"></i> رزرو شده</span><span><i class="chosen-dot"></i> انتخاب شما</span></div><div class="rentik-cal-help">تاریخ‌های رزرو‌شده برای این کالا قابل انتخاب نیستند.</div>`;
+ host.querySelector('#calPrev').onclick=()=>{calendarMonth=new Date(y,m-1,1);renderBookingCalendar()};
+ host.querySelector('#calNext').onclick=()=>{calendarMonth=new Date(y,m+1,1);renderBookingCalendar()};
+ host.querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>{
+  chosenStartDate=b.dataset.date;
+  const input=document.getElementById('startDate');if(input)input.value=chosenStartDate;
+  updateRentalDatePreview();renderBookingCalendar();
+ }));
+}
+function updateRentalDatePreview(){
+ const start=document.getElementById('startDate'),daysEl=document.getElementById('days'),preview=document.getElementById('rentalDatePreview');
+ if(!start||!daysEl||!preview)return;
+ const count=Math.max(1,Math.min(90,Number(daysEl.value)||1));
+ if(!start.value){preview.textContent='ابتدا یک روز آزاد را از تقویم انتخاب کنید.';return}
+ preview.textContent=`از ${dateFromKey(start.value).toLocaleDateString('fa-IR')} تا ${dateFromKey(addDaysKey(start.value,count-1)).toLocaleDateString('fa-IR')} (${count} روز)`;
+}
+function rangeIsAvailable(itemId,start,days){
+ if(!start||start<todayKey()||!Number.isInteger(days)||days<1||days>90)return false;
+ const booked=itemBookedDates(itemId);for(let i=0;i<days;i++)if(booked.has(addDaysKey(start,i)))return false;
+ return true;
+}
+const baseShowDetail=showDetail;
+showDetail=function(id){
+ baseShowDetail(id);
+ chosenStartDate='';calendarMonth=new Date();calendarMonth.setDate(1);
+ const detail=document.getElementById('detailBody');
+ const oldReturn=document.getElementById('returnDate');if(oldReturn)oldReturn.closest('.field').style.display='none';
+ const form=detail.querySelector('.form-grid');
+ const calendar=document.createElement('section');calendar.className='rentik-booking';calendar.innerHTML=`<h4>📅 تقویم دسترس‌پذیری کالا</h4><p class="muted">روز شروع اجاره را انتخاب کن؛ روزهای رزروشده غیرفعال هستند.</p><div id="bookingCalendar"></div><div class="field" style="margin-top:12px"><label for="startDate">تاریخ شروع اجاره</label><input id="startDate" type="date" min="${todayKey()}"></div><div id="rentalDatePreview" class="notice green">ابتدا یک روز آزاد را از تقویم انتخاب کنید.</div>`;
+ form.after(calendar);
+ const daysEl=document.getElementById('days');daysEl.max='90';daysEl.addEventListener('input',updateRentalDatePreview);
+ document.getElementById('startDate').addEventListener('change',e=>{chosenStartDate=e.target.value;const d=dateFromKey(chosenStartDate);if(d){calendarMonth=new Date(d.getFullYear(),d.getMonth(),1)}updateRentalDatePreview();renderBookingCalendar()});
+ renderBookingCalendar();
+};
+const baseRentItem=rentItem;
+rentItem=function(){
+ if(!selectedItem)return;
+ const days=Math.max(1,Math.min(90,Number(document.getElementById('days').value)||1));
+ const start=document.getElementById('startDate')?.value||'';
+ if(!start){toast('لطفاً تاریخ شروع را از تقویم انتخاب کنید.');return}
+ if(!rangeIsAvailable(selectedItem.id,start,days)){toast('این بازه قبلاً رزرو شده یا تاریخ آن معتبر نیست؛ روز دیگری انتخاب کنید.');renderBookingCalendar();return}
+ const end=addDaysKey(start,days);
+ const total=selectedItem.price*days+selectedItem.deposit;
+ pendingAction={type:'rent',item:selectedItem,days,total,startDate:start,endDate:end};
+ closeModal('detailModal');
+ document.getElementById('paySummary').innerHTML=`<b>خلاصه درخواست اجاره ${selectedItem.name}</b><br>شروع: ${dateFromKey(start).toLocaleDateString('fa-IR')}<br>پایان: ${dateFromKey(addDaysKey(end,-1)).toLocaleDateString('fa-IR')}<br>اجاره ${days} روز: ${money(selectedItem.price*days)}<br>ودیعه قابل استرداد: ${money(selectedItem.deposit)}<hr>مبلغ پرداخت نمایشی: <b>${money(total)}</b>`;
+ openModal('payModal');
+};
+const baseCompletePayment=completePayment;
+completePayment=function(){
+ if(!pendingAction)return;
+ if(pendingAction.type==='rent'){
+  const p=pendingAction;
+  if(!rangeIsAvailable(p.item.id,p.startDate,p.days)){toast('متأسفانه این بازه در همین فاصله رزرو شده است. دوباره تاریخ انتخاب کنید.');closeModal('payModal');return}
+  rentals.push({...p,id:Date.now(),status:'در انتظار تحویل',before:false,after:false});
+  pendingAction=null;closeModal('payModal');saveRentals();renderItems();renderRentals();toast('درخواست اجاره برای تاریخ انتخابی ثبت شد.');return;
+ }
+ baseCompletePayment();
+};
+const baseRenderRentals=renderRentals;
+renderRentals=function(){baseRenderRentals();
+ document.querySelectorAll('#rentalList .panel').forEach(panel=>{
+  if(panel.querySelector('.rentik-date-info'))return;
+  const heading=panel.querySelector('h3');if(!heading)return;
+  const r=rentals.find(x=>heading.textContent.includes(x.item&&x.item.name));if(!r||!r.startDate)return;
+  const info=document.createElement('div');info.className='notice rentik-date-info';
+  info.innerHTML=`📅 شروع: <b>${dateFromKey(r.startDate).toLocaleDateString('fa-IR')}</b>　·　 پایان: <b>${dateFromKey(addDaysKey(r.endDate,-1)).toLocaleDateString('fa-IR')}</b>`;
+  heading.parentElement.appendChild(info);
+ });
+};
+const basePhotoStep=photoStep;
+photoStep=function(id,step,input){basePhotoStep(id,step,input);saveRentals()};
+const baseFinishRental=finishRental;
+finishRental=function(id){baseFinishRental(id);saveRentals()};
+/* ذخیره وضعیت‌های اجاره و به‌روزرسانی تقویم */
+const calendarStyle=document.createElement('style');calendarStyle.textContent=`
+.rentik-booking{border:1px solid var(--line);border-radius:16px;padding:15px;margin:16px 0;background:#fbfdfd}.rentik-booking h4{margin:0 0 5px;font-size:16px}.rentik-cal-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.rentik-cal-head button{border:1px solid var(--line);background:white;border-radius:9px;width:36px;height:34px;font-size:22px;color:var(--primary)}.rentik-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.rentik-weekday{text-align:center;color:var(--muted);font-size:12px;padding:7px 0}.rentik-day{min-width:0;min-height:38px;border:1px solid #e4eceb;border-radius:9px;background:#fff;color:var(--ink);font-size:13px}.rentik-day:disabled{cursor:not-allowed}.rentik-day.is-booked{background:#fff0f1;color:#c63d4b;border-color:#f6d0d4;text-decoration:line-through}.rentik-day.is-past{background:#f2f4f7;color:#a5adba;border-color:#edf0f4}.rentik-day.is-selected{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:900}.rentik-day.empty-day{border:0;background:transparent}.rentik-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 5px;font-size:11px;color:var(--muted)}.rentik-legend span{display:flex;align-items:center;gap:5px}.rentik-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.free-dot{background:#d7e9e5}.busy-dot{background:#e45e68}.chosen-dot{background:#0f766e}.rentik-cal-help{font-size:11px;color:var(--muted)}
+`;document.head.appendChild(calendarStyle);
