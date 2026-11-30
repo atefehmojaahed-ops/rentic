@@ -325,3 +325,71 @@ finishRental=function(id){baseFinishRental(id);saveRentals()};
 const calendarStyle=document.createElement('style');calendarStyle.textContent=`
 .rentik-booking{border:1px solid var(--line);border-radius:16px;padding:15px;margin:16px 0;background:#fbfdfd}.rentik-booking h4{margin:0 0 5px;font-size:16px}.rentik-cal-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.rentik-cal-head button{border:1px solid var(--line);background:white;border-radius:9px;width:36px;height:34px;font-size:22px;color:var(--primary)}.rentik-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.rentik-weekday{text-align:center;color:var(--muted);font-size:12px;padding:7px 0}.rentik-day{min-width:0;min-height:38px;border:1px solid #e4eceb;border-radius:9px;background:#fff;color:var(--ink);font-size:13px}.rentik-day:disabled{cursor:not-allowed}.rentik-day.is-booked{background:#fff0f1;color:#c63d4b;border-color:#f6d0d4;text-decoration:line-through}.rentik-day.is-past{background:#f2f4f7;color:#a5adba;border-color:#edf0f4}.rentik-day.is-selected{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:900}.rentik-day.empty-day{border:0;background:transparent}.rentik-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 5px;font-size:11px;color:var(--muted)}.rentik-legend span{display:flex;align-items:center;gap:5px}.rentik-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.free-dot{background:#d7e9e5}.busy-dot{background:#e45e68}.chosen-dot{background:#0f766e}.rentik-cal-help{font-size:11px;color:var(--muted)}
 `;document.head.appendChild(calendarStyle);
+
+/* ===== تأیید امن تحویل و بازگشت با کد یک‌بارمصرف (نسخه نمایشی محلی) ===== */
+(function(){
+ const previousCompletePayment=completePayment;
+ function makeCode(){return String(Math.floor(100000+Math.random()*900000));}
+ // Attach unique verification codes to each new rental before the existing save flow.
+ completePayment=function(){
+  if(pendingAction&&pendingAction.type==='rent'){
+   pendingAction.deliveryCode=pendingAction.deliveryCode||makeCode();
+   pendingAction.returnCode=pendingAction.returnCode||makeCode();
+   pendingAction.deliveryConfirmed=false;
+   pendingAction.returnConfirmed=false;
+  }
+  return previousCompletePayment();
+ };
+ // Migrate older saved rentals without breaking their booking history.
+ rentals.forEach(r=>{if(!r.deliveryCode)r.deliveryCode=makeCode();if(!r.returnCode)r.returnCode=makeCode();if(typeof r.deliveryConfirmed!=='boolean')r.deliveryConfirmed=false;if(typeof r.returnConfirmed!=='boolean')r.returnConfirmed=String(r.status||'').includes('بازگشت ثبت شد')});
+ saveRentals();
+ const previousRenderRentals=renderRentals;
+ renderRentals=function(){
+  previousRenderRentals();
+  const panels=[...document.querySelectorAll('#rentalList .panel')];
+  panels.forEach(panel=>{
+   if(panel.querySelector('.rentik-handoff'))return;
+   const heading=panel.querySelector('h3');if(!heading)return;
+   const r=rentals.find(x=>heading.textContent.includes(x.item&&x.item.name)&&!panel.dataset.rentalId);
+   if(!r)return;
+   panel.dataset.rentalId=String(r.id);
+   const wrap=document.createElement('section');wrap.className='rentik-handoff';
+   const delivered=!!r.deliveryConfirmed,returned=!!r.returnConfirmed;
+   wrap.innerHTML=`<h4>🔐 تأیید تحویل و بازگشت</h4>
+    <div class="rentik-code-row"><div><small>کد تحویل</small><strong>${r.deliveryCode}</strong></div><div><small>کد بازگشت</small><strong>${r.returnCode}</strong></div></div>
+    <p class="muted">کد مربوط به هر مرحله را فقط هنگام تحویل حضوری به طرف مقابل اعلام کنید تا دو طرف از انجام مرحله مطمئن شوند.</p>
+    <div class="rentik-handoff-status"><span class="${delivered?'ok':''}">${delivered?'✓ تحویل تأیید شد':'۱. در انتظار تأیید تحویل'}</span><span class="${returned?'ok':''}">${returned?'✓ بازگشت تأیید شد':'۲. در انتظار تأیید بازگشت'}</span></div>
+    ${!delivered?`<button type="button" class="btn btn-primary" onclick="confirmRentikHandoff(${r.id},'delivery')">تأیید تحویل با کد</button>`:!returned?`<button type="button" class="btn btn-primary" onclick="confirmRentikHandoff(${r.id},'return')">تأیید بازگشت با کد</button>`:'<div class="notice green">فرآیند تحویل و بازگشت با موفقیت تأیید شد. آزادسازی ودیعه در این نسخه نمایشی است.</div>'}`;
+   panel.appendChild(wrap);
+  });
+ };
+ window.confirmRentikHandoff=function(id,step){
+  const r=rentals.find(x=>Number(x.id)===Number(id));if(!r)return;
+  if(step==='return'&&!r.deliveryConfirmed){toast('ابتدا باید تحویل کالا تأیید شود.');return}
+  if(step==='return'&&(!r.before||!r.after)){toast('برای تأیید بازگشت، عکس وضعیت کالا قبل و بعد از اجاره را ثبت کنید.');return}
+  const expected=step==='delivery'?r.deliveryCode:r.returnCode;
+  const entered=window.prompt(step==='delivery'?'کد تحویل اعلام‌شده را وارد کنید:':'کد بازگشت اعلام‌شده را وارد کنید:');
+  if(entered===null)return;
+  if(String(entered).trim()!==String(expected)){toast('کد واردشده صحیح نیست.');return}
+  if(step==='delivery'){
+   r.deliveryConfirmed=true;r.status='کالا تحویل شد؛ در حال اجاره';
+   toast('تحویل کالا با موفقیت تأیید شد.');
+  }else{
+   r.returnConfirmed=true;r.status='بازگشت ثبت شد؛ آماده بررسی ودیعه';
+   toast('بازگشت کالا تأیید شد.');
+  }
+  saveRentals();renderRentals();
+ };
+ const style=document.createElement('style');style.textContent=`
+ .rentik-handoff{margin-top:16px;padding:15px;border:1px solid #dcebe7;border-radius:14px;background:#f8fcfb}
+ .rentik-handoff h4{margin:0 0 12px;font-size:15px}
+ .rentik-code-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .rentik-code-row>div{background:#fff;border:1px dashed #9fc9bd;border-radius:11px;padding:10px;text-align:center}
+ .rentik-code-row small{display:block;color:#758497;margin-bottom:4px}
+ .rentik-code-row strong{font-size:22px;letter-spacing:3px;color:#0f766e}
+ .rentik-handoff-status{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+ .rentik-handoff-status span{font-size:12px;padding:7px 10px;border-radius:20px;background:#fff2e2;color:#96631a}
+ .rentik-handoff-status span.ok{background:#e5f6ef;color:#16785f}
+ @media(max-width:520px){.rentik-code-row{grid-template-columns:1fr}}
+ `;document.head.appendChild(style);
+})();
