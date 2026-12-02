@@ -12,15 +12,15 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='myrentals')renderRentals()}
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.cat;renderItems()}));
 function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
-function showDetail(id){selectedItem=items.find(x=>x.id===id);document.getElementById('detailTitle').textContent=selectedItem.name;document.getElementById('detailBody').innerHTML=`<div style="font-size:65px;text-align:center;background:#f1f5ff;padding:20px;border-radius:14px">${selectedItem.icon}</div><p>${selectedItem.desc}</p><div class="stats"><div class="stat"><strong>${money(selectedItem.price)}</strong><span>اجاره روزانه</span></div><div class="stat"><strong>${money(selectedItem.deposit)}</strong><span>ودیعه امن</span></div></div><div class="form-grid"><div class="field"><label>مدت اجاره (روز)</label><input id="days" type="number" min="1" value="2"></div><div class="field"><label>تاریخ بازگشت</label><input id="returnDate" type="date"></div></div><div class="notice green">🛡 ودیعه تا زمان بازگشت کالا نزد سامانه امانی می‌ماند. پس از تأیید سلامت کالا، به اجاره‌کننده بازگردانده می‌شود.</div><div class="field"><label>عکس وضعیت کالا هنگام تحویل (اختیاری در پیش‌نمایش)</label><input id="beforePhoto" type="file" accept="image/*"></div><button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="rentItem()">درخواست اجاره و پرداخت ودیعه</button>`;openModal('detailModal')}
+function showDetail(id){selectedItem=items.find(x=>x.id===id);document.getElementById('detailTitle').textContent=selectedItem.name;document.getElementById('detailBody').innerHTML=`<div style="font-size:65px;text-align:center;background:#f1f5ff;padding:20px;border-radius:14px">${selectedItem.icon}</div><p>${selectedItem.desc}</p><div class="stats"><div class="stat"><strong>${money(selectedItem.price)}</strong><span>اجاره روزانه</span></div><div class="stat"><strong>${money(selectedItem.deposit)}</strong><span>مبلغ ودیعه</span></div></div><div class="form-grid"><div class="field"><label>مدت اجاره (روز)</label><input id="days" type="number" min="1" value="2"></div><div class="field"><label>تاریخ بازگشت</label><input id="returnDate" type="date"></div></div><div class="notice green">🛡 در نسخه نمایشی، وضعیت ودیعه ثبت و پیگیری می‌شود؛ نگهداری یا بازپرداخت واقعی وجه انجام نمی‌شود.</div><div class="field"><label>عکس وضعیت کالا هنگام تحویل (اختیاری در پیش‌نمایش)</label><input id="beforePhoto" type="file" accept="image/*"></div><button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="rentItem()">درخواست اجاره و پرداخت ودیعه</button>`;openModal('detailModal')}
 function rentItem(){let days=Math.max(1,Number(document.getElementById('days').value)||1);let total=selectedItem.price*days+selectedItem.deposit;pendingAction={type:'rent',item:selectedItem,days,total};closeModal('detailModal');document.getElementById('paySummary').innerHTML=`<b>خلاصه پرداخت برای ${selectedItem.name}</b><br>اجاره ${days} روز: ${money(selectedItem.price*days)}<br>ودیعه قابل استرداد: ${money(selectedItem.deposit)}<hr>مبلغ پرداخت نمایشی: <b>${money(total)}</b>`;openModal('payModal')}
 function vipPay(plan,price){pendingAction={type:'vip',plan,price};document.getElementById('paySummary').innerHTML=`فعال‌سازی جایگاه VIP ${plan}<br>مبلغ: <b>${money(price)}</b><br><small>در این نمونه، آگهی اول شما به‌صورت نمایشی ویژه می‌شود.</small>`;openModal('payModal')}
 function completePayment(){if(!pendingAction)return;if(pendingAction.type==='rent'){let r={...pendingAction,id:Date.now(),status:'در انتظار تحویل',before:false,after:false};rentals.push(r);toast('پرداخت نمایشی موفق بود؛ درخواست اجاره ثبت شد.');}else{toast('پرداخت نمایشی موفق بود؛ VIP فعال شد.');if(items.length)items[0].vip=true;}pendingAction=null;closeModal('payModal');renderItems();renderRentals()}
-function renderRentals(){let el=document.getElementById('rentalList');if(!rentals.length){el.className='empty';el.innerHTML='هنوز اجاره‌ای ثبت نکرده‌اید. از بازار کالا یک مورد انتخاب کنید.';return}el.className='';el.innerHTML=rentals.map(r=>`<div class="panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${r.item.icon} ${r.item.name}</h3><span class="muted">مدت: ${r.days} روز · وضعیت: ${r.status}</span></div><b style="color:var(--primary)">${money(r.total)}</b></div><div class="steps"><div class="step done"><b>پرداخت</b>ودیعه در امانت</div><div class="step ${r.before?'done':''}"><b>عکس قبل از تحویل</b>${r.before?'ثبت شده':'در انتظار ثبت'}</div><div class="step ${r.after?'done':''}"><b>عکس بعد از تحویل</b>${r.after?'ثبت شده':'در انتظار ثبت'}</div><div class="step"><b>تسویه ودیعه</b>پس از تأیید</div></div><div class="form-grid"><div class="field"><label>ثبت عکس قبل از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'before',this)"></div><div class="field"><label>ثبت عکس بعد از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'after',this)"></div></div><div class="notice gold">در صورت تأخیر، جریمه نمونه ${money(Math.ceil(r.item.price*.05))} به ازای هر روز تأخیر محاسبه می‌شود.</div><button class="btn btn-outline" onclick="finishRental(${r.id})">ثبت بازگشت کالا و درخواست آزادسازی ودیعه</button></div>`).join('')}
+function renderRentals(){let el=document.getElementById('rentalList');if(!rentals.length){el.className='empty';el.innerHTML='هنوز اجاره‌ای ثبت نکرده‌اید. از بازار کالا یک مورد انتخاب کنید.';return}el.className='';el.innerHTML=rentals.map(r=>`<div class="panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3>${r.item.icon} ${r.item.name}</h3><span class="muted">مدت: ${r.days} روز · وضعیت: ${r.status}</span></div><b style="color:var(--primary)">${money(r.total)}</b></div><div class="steps"><div class="step done"><b>پرداخت</b>ودیعه: نمایشی</div><div class="step ${r.before?'done':''}"><b>عکس قبل از تحویل</b>${r.before?'ثبت شده':'در انتظار ثبت'}</div><div class="step ${r.after?'done':''}"><b>عکس بعد از تحویل</b>${r.after?'ثبت شده':'در انتظار ثبت'}</div><div class="step"><b>تسویه ودیعه</b>پس از تأیید</div></div><div class="form-grid"><div class="field"><label>ثبت عکس قبل از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'before',this)"></div><div class="field"><label>ثبت عکس بعد از تحویل</label><input type="file" accept="image/*" onchange="photoStep(${r.id},'after',this)"></div></div><div class="notice gold">در صورت تأخیر، جریمه نمونه ${money(Math.ceil(r.item.price*.05))} به ازای هر روز تأخیر محاسبه می‌شود.</div><button class="btn btn-outline" onclick="finishRental(${r.id})">ثبت بازگشت کالا و درخواست آزادسازی ودیعه</button></div>`).join('')}
 function photoStep(id,step,input){if(!input.files.length)return;let r=rentals.find(x=>x.id===id);r[step]=true;toast('عکس در پیش‌نمایش ثبت شد.');renderRentals()}
 function finishRental(id){let r=rentals.find(x=>x.id===id);if(!r.before||!r.after){toast('برای تکمیل، عکس قبل و بعد از تحویل را ثبت کنید.');return}r.status='بازگشت ثبت شد؛ آماده بررسی ودیعه';renderRentals();toast('درخواست آزادسازی ودیعه ثبت شد.')}
 function addItem(){let name=document.getElementById('newName').value.trim(),price=Number(document.getElementById('newPrice').value),deposit=Number(document.getElementById('newDeposit').value);if(!name||!price||!deposit){toast('نام کالا، اجاره روزانه و ودیعه را کامل کنید.');return}let file=document.getElementById('newPhoto').files[0];let x={id:Date.now(),name,cat:document.getElementById('newCat').value,price,deposit,icon:'📦',owner:(window.rentikProfile&&window.rentikProfile.fullName)||'کاربر رنتیک',rating:'جدید',vip:false,desc:document.getElementById('newDesc').value||'آگهی جدید دانشجویی'};items.unshift(x);closeModal('addModal');renderItems();toast('آگهی با موفقیت ثبت شد.');['newName','newPrice','newDeposit','newDesc','newPhoto'].forEach(id=>document.getElementById(id).value='')}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');let c=document.getElementById('profileContent');let map={myads:'آگهی‌های ثبت‌شده شما در این بخش نمایش داده می‌شوند. برای ثبت آگهی از دکمه بالای صفحه استفاده کنید.',reviews:'<div class="notice green">★★★★★ سارا محمدی: تحویل به‌موقع و کالای کاملاً سالم. تجربه عالی!</div><div class="notice">★★★★☆ مهدی کریمی: ارتباط خوب و پاسخ‌گویی سریع.</div>',security:'<div class="notice green">✓ ثبت اطلاعات پایه کاربر<br>✓ ودیعه امانی تا پایان اجاره<br>✓ ثبت مستندات تصویری قبل و بعد از تحویل<br>✓ امتیازدهی دوطرفه پس از تکمیل اجاره</div>'};c.innerHTML=map[b.dataset.tab]}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');let c=document.getElementById('profileContent');let map={myads:'آگهی‌های ثبت‌شده شما در این بخش نمایش داده می‌شوند. برای ثبت آگهی از دکمه بالای صفحه استفاده کنید.',reviews:'<div class="notice green">★★★★★ سارا محمدی: تحویل به‌موقع و کالای کاملاً سالم. تجربه عالی!</div><div class="notice">★★★★☆ مهدی کریمی: ارتباط خوب و پاسخ‌گویی سریع.</div>',security:'<div class="notice green">✓ ثبت اطلاعات پایه کاربر<br>✓ نمایش وضعیت ودیعه در نسخه آزمایشی<br>✓ ثبت مستندات تصویری قبل و بعد از تحویل<br>✓ امتیازدهی دوطرفه پس از تکمیل اجاره</div>'};c.innerHTML=map[b.dataset.tab]}));
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 renderItems();
 /* لایه امکانات افزوده */
@@ -56,7 +56,7 @@ document.getElementById('sortSelect').addEventListener('change',e=>{sortMode=e.t
 function showFavorites(){let saved=filter;filter='همه';renderItems();let q=document.getElementById('searchInput');q.value='';let arr=items.filter(x=>favorites.has(x.id));document.getElementById('itemGrid').innerHTML=arr.length?arr.map(x=>`<article class="card"><div class="item-img">${x.icon}<span class="badge vip">♥ ذخیره‌شده</span></div><div class="card-body"><h3>${x.name}</h3><p class="price">${money(x.price)} / روز</p><button class="btn btn-primary" onclick="showDetail(${x.id})">مشاهده و اجاره</button></div></article>`).join(''):'<div class="empty">هنوز کالایی ذخیره نکرده‌ای.</div>';toast('فهرست علاقه‌مندی‌ها')}
 const notif=document.createElement('div');notif.className='notif-wrap';notif.innerHTML='<button class="icon-btn" onclick="document.getElementById(\'notifMenu\').classList.toggle(\'show\')">🔔 <span style="color:#e45e68">●</span></button><div class="notif-menu" id="notifMenu"><b>اعلان‌ها</b><div class="notif-item">🎉 به رنتیک خوش آمدی! آگهی‌های جدید را ببین.</div><div class="notif-item">🛡 ودیعه پس از تأیید بازگشت کالا آزاد می‌شود.</div><div class="notif-item">⭐ با ثبت نظر، به اعتماد جامعه دانشگاهی کمک کن.</div></div>';
 document.querySelector('.top-actions').prepend(notif);
-const trust=document.createElement('div');trust.className='trust-row';trust.innerHTML='<div class="trust-card"><span>🛡️</span><div><b>ودیعه امانی</b><small>بازگشت پس از تأیید</small></div></div><div class="trust-card"><span>📸</span><div><b>مستندسازی تحویل</b><small>عکس قبل و بعد</small></div></div><div class="trust-card"><span>⭐</span><div><b>اعتبار دوطرفه</b><small>نظر پس از اجاره</small></div></div><div class="trust-card"><span>⚖️</span><div><b>مرکز حل اختلاف</b><small>ثبت و پیگیری گزارش</small></div></div>';
+const trust=document.createElement('div');trust.className='trust-row';trust.innerHTML='<div class="trust-card"><span>🛡️</span><div><b>پیگیری وضعیت ودیعه</b><small>در نسخه نمایشی</small></div></div><div class="trust-card"><span>📸</span><div><b>مستندسازی تحویل</b><small>عکس قبل و بعد</small></div></div><div class="trust-card"><span>⭐</span><div><b>اعتبار دوطرفه</b><small>نظر پس از اجاره</small></div></div><div class="trust-card"><span>⚖️</span><div><b>مرکز حل اختلاف</b><small>ثبت و پیگیری گزارش</small></div></div>';
 document.querySelector('.hero').after(trust);
 /* آپلود عکس برای آگهی و برای قبل و بعد از تحویل */
 function readImage(file,cb){var fr=new FileReader();fr.onerror=function(){cb(null)};fr.onload=function(){var img=new Image();img.onerror=function(){cb(fr.result)};img.onload=function(){var s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.82))};img.src=fr.result};fr.readAsDataURL(file)}
@@ -391,4 +391,221 @@ const calendarStyle=document.createElement('style');calendarStyle.textContent=`
  .rentik-handoff-status span.ok{background:#e5f6ef;color:#16785f}
  @media(max-width:520px){.rentik-code-row{grid-template-columns:1fr}}
  `;document.head.appendChild(style);
+})();
+
+/* ===== سیستم امتیازدهی و دیدگاه‌های ثبت‌شده پس از اجاره ===== */
+(function(){
+  const REVIEW_STORAGE_KEY='rentik_reviews_v1';
+  let reviews=[];
+  try{const saved=JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY)||'[]');if(Array.isArray(saved))reviews=saved;}catch(e){reviews=[];}
+  const saveReviews=()=>{try{localStorage.setItem(REVIEW_STORAGE_KEY,JSON.stringify(reviews));return true;}catch(e){toast('ذخیره نظر ممکن نشد؛ فضای مرورگر کافی نیست.');return false;}};
+  const currentName=()=>String(window.rentikProfile&&window.rentikProfile.fullName||'کاربر رنتیک').trim();
+  const safe=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stars=n=>'★'.repeat(Math.max(0,Math.min(5,Number(n)||0)) )+'☆'.repeat(5-Math.max(0,Math.min(5,Number(n)||0)));
+  const avgForItem=id=>{const list=reviews.filter(x=>Number(x.itemId)===Number(id));return list.length?list.reduce((s,x)=>s+Number(x.score),0)/list.length:null;};
+  function updateListingRatings(){
+    document.querySelectorAll('#itemGrid .card').forEach(card=>{
+      const title=card.querySelector('h3');const rating=card.querySelector('.rating');if(!title||!rating)return;
+      const item=items.find(x=>x.name===title.textContent.trim());if(!item)return;
+      const list=reviews.filter(x=>Number(x.itemId)===Number(item.id));
+      if(list.length){const avg=avgForItem(item.id);rating.textContent='★ '+avg.toFixed(1)+' · '+list.length+' نظر';}
+    });
+  }
+  const priorRenderItems=renderItems;
+  renderItems=function(){priorRenderItems();updateListingRatings();};
+
+  function renderReceivedReviews(){
+    const host=document.getElementById('profileContent');if(!host)return;
+    const name=currentName();
+    const received=reviews.filter(x=>x.ownerName===name).sort((a,b)=>b.createdAt-a.createdAt);
+    if(!received.length){host.innerHTML='<div class="empty"><div style="font-size:38px">⭐</div><h3>هنوز نظری دریافت نکرده‌اید</h3><p>بعد از تکمیل اجاره‌هایی که شما صاحب کالای آن هستید، نظر اجاره‌کننده‌ها اینجا نمایش داده می‌شود.</p></div>';return;}
+    const avg=received.reduce((s,x)=>s+Number(x.score),0)/received.length;
+    host.innerHTML='<div class="review-summary"><strong>'+avg.toFixed(1)+'</strong><div><div class="review-stars-static">'+stars(Math.round(avg))+'</div><small>'+received.length+' نظر ثبت‌شده</small></div></div>'+received.map(x=>'<article class="review-card"><div class="review-card-head"><b>'+safe(x.authorName)+'</b><span class="review-stars-static">'+stars(x.score)+'</span></div><div class="muted" style="font-size:12px;margin:5px 0">'+safe(x.itemName)+' · '+new Date(x.createdAt).toLocaleDateString('fa-IR')+'</div><p>'+safe(x.text||'بدون متن')+'</p></article>').join('');
+  }
+  function updateProfileScore(){
+    const name=currentName();const received=reviews.filter(x=>x.ownerName===name);const stat=document.querySelector('#profile .stats .stat:last-child');
+    if(stat){const avg=received.length?received.reduce((s,x)=>s+Number(x.score),0)/received.length:0;stat.innerHTML='<strong>'+(received.length?avg.toFixed(1):'—')+'</strong><span class="muted">امتیاز کاربران · '+received.length+' نظر</span>';}
+  }
+  document.querySelectorAll('.profile-tabs .tab').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.tab==='reviews')renderReceivedReviews();}));
+
+  function openReviewFor(r){
+    if(!r||!r.returnConfirmed){toast('ثبت نظر پس از تأیید بازگشت کالا امکان‌پذیر است.');return;}
+    if(r.reviewed||reviews.some(x=>String(x.rentalId)===String(r.id))){toast('برای این اجاره قبلاً نظر ثبت شده است.');return;}
+    if(!window.rentikProfile||!window.rentikProfile.fullName){toast('برای ثبت نظر ابتدا پروفایل کاربری خود را بسازید.');showPage('profile');if(window.openProfileForm)window.openProfileForm();return;}
+    activeReviewRental=r;reviewScore=5;
+    const starsHost=document.getElementById('reviewStars');
+    if(starsHost)starsHost.querySelectorAll('span').forEach(x=>x.classList.toggle('selected',Number(x.dataset.v)<=5));
+    const text=document.getElementById('reviewText');if(text)text.value='';
+    const modal=document.getElementById('reviewModal');
+    if(modal){let hint=modal.querySelector('.review-target');if(!hint){hint=document.createElement('div');hint.className='notice green review-target';modal.querySelector('.review-stars').before(hint);}hint.textContent='ثبت نظر درباره تجربه اجاره «'+(r.item&&r.item.name||'کالا')+'» و صاحب کالا: '+(r.item&&r.item.owner||'کاربر رنتیک');}
+    openModal('reviewModal');
+  }
+  window.submitReview=function(){
+    const r=activeReviewRental;if(!r)return;
+    if(!r.returnConfirmed){toast('ابتدا بازگشت کالا باید با کد تأیید شود.');return;}
+    if(r.reviewed||reviews.some(x=>String(x.rentalId)===String(r.id))){toast('برای این اجاره قبلاً نظر ثبت شده است.');closeModal('reviewModal');return;}
+    const text=(document.getElementById('reviewText')?.value||'').trim();
+    if(text.length>600){toast('متن نظر حداکثر ۶۰۰ کاراکتر باشد.');return;}
+    const item=r.item||{};
+    const record={id:'rev_'+r.id,rentalId:r.id,itemId:item.id,itemName:item.name||'کالا',ownerName:item.owner||'کاربر رنتیک',authorName:currentName(),score:Math.max(1,Math.min(5,Number(reviewScore)||5)),text,createdAt:Date.now()};
+    reviews.push(record);
+    if(!saveReviews()){reviews.pop();return;}
+    r.reviewed=true;r.reviewId=record.id;saveRentals();
+    closeModal('reviewModal');activeReviewRental=null;
+    renderRentals();renderItems();updateProfileScore();
+    toast('امتیاز و نظر شما با موفقیت ثبت شد.');
+  };
+  document.querySelectorAll('#reviewStars span').forEach(s=>s.addEventListener('click',()=>{
+    reviewScore=Number(s.dataset.v);document.querySelectorAll('#reviewStars span').forEach(x=>x.classList.toggle('selected',Number(x.dataset.v)<=reviewScore));
+  }));
+
+  // بازنویسی تکمیل بازگشت: تا پیش از تأیید کد بازگشت، نظرخواهی فعال نمی‌شود.
+  window.finishRental=function(id){
+    const r=rentals.find(x=>Number(x.id)===Number(id));if(!r)return;
+    if(!r.before||!r.after){toast('برای تکمیل بازگشت، عکس قبل و بعد از اجاره را ثبت کنید.');return;}
+    if(!r.returnConfirmed){toast('ابتدا بازگشت کالا را با کد بازگشت تأیید کنید.');return;}
+    r.status='بازگشت ثبت شد؛ آماده بررسی ودیعه';saveRentals();renderRentals();
+    if(!r.reviewed)openReviewFor(r);else toast('این اجاره قبلاً امتیازدهی شده است.');
+  };
+
+  const priorRenderRentals=renderRentals;
+  renderRentals=function(){
+    priorRenderRentals();
+    document.querySelectorAll('#rentalList .panel[data-rental-id]').forEach(panel=>{
+      const legacyFinish=panel.querySelector('button[onclick^="finishRental("]');if(legacyFinish)legacyFinish.remove();
+      const r=rentals.find(x=>String(x.id)===panel.dataset.rentalId);if(!r)return;
+      const old=panel.querySelector('.rentik-review-action');if(old)old.remove();
+      if(r.returnConfirmed){
+        const area=document.createElement('div');area.className='rentik-review-action';area.style.marginTop='12px';
+        if(r.reviewed||reviews.some(x=>String(x.rentalId)===String(r.id))){area.innerHTML='<div class="notice green">✓ نظر شما برای این اجاره ثبت شده است.</div>';}
+        else{const b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.textContent='⭐ ثبت امتیاز و نظر درباره صاحب کالا';b.addEventListener('click',()=>openReviewFor(r));area.appendChild(b);}
+        panel.appendChild(area);
+      }
+    });
+  };
+
+  const reviewStyle=document.createElement('style');reviewStyle.textContent=`
+    .review-summary{display:flex;align-items:center;gap:14px;background:#f0f8f6;border-radius:16px;padding:16px;margin-bottom:14px}
+    .review-summary>strong{font-size:32px;color:#0f766e}
+    .review-summary small{color:#758497}
+    .review-stars-static{color:#d99a24;letter-spacing:2px;white-space:nowrap}
+    .review-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}
+    .review-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .review-card p{line-height:1.9;margin:8px 0 0;overflow-wrap:anywhere}
+    .review-target{margin:10px 0}
+  `;document.head.appendChild(reviewStyle);
+  updateProfileScore();updateListingRatings();
+})();
+
+
+/* ===== تعهدنامه نمایشی ودیعه + پنل مدیریت ===== */
+(function(){
+ const REPORTS_KEY='rentik_admin_reports_v1';
+ const ADMIN_DEPOSITS_KEY='rentik_admin_deposits_v1';
+ const BLOCKED_KEY='rentik_admin_blocked_users_v1';
+ const TERMS_VERSION='rentik-deposit-terms-v1';
+ const safeText=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=(key,def)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v==null?def:v}catch(e){return def}};
+ const write=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){toast('ذخیره‌سازی در مرورگر انجام نشد.');return false}};
+ let reports=read(REPORTS_KEY,[]), depositStates=read(ADMIN_DEPOSITS_KEY,{}), blocked=read(BLOCKED_KEY,[]);
+ let activeAdminTab='overview';
+
+ // Attach a clear, explicit demo-only agreement to the rental payment screen.
+ const oldRentItem=window.rentItem;
+ window.rentItem=function(){oldRentItem();if(!pendingAction||pendingAction.type!=='rent')return;
+   const summary=document.getElementById('paySummary');if(!summary)return;
+   let box=document.getElementById('depositTermsBox');
+   if(!box){box=document.createElement('section');box.id='depositTermsBox';box.className='deposit-terms';summary.after(box);}
+   box.innerHTML=`<h4>🛡️ تعهدنامه ودیعه رنتیک</h4>
+    <p>ودیعه، مبلغ تضمینی توافق‌شده میان اجاره‌کننده و اجاره‌دهنده است. رنتیک در این نسخه صرفاً اطلاعات و وضعیت ودیعه را به‌صورت نمایشی ثبت می‌کند.</p>
+    <ul><li>این نسخه هیچ وجه واقعی دریافت یا نگهداری نمی‌کند.</li><li>پرداخت و بازپرداخت واقعی از طریق درگاه بانکی انجام نمی‌شود.</li><li>در محصول واقعی، شرایط نگهداری، کسر و بازپرداخت ودیعه باید پیش از راه‌اندازی به‌صورت حقوقی و مالی بررسی و اعلام شود.</li></ul>
+    <label class="terms-check"><input id="depositTermsAccepted" type="checkbox"> مطالعه کردم و می‌پذیرم که این پرداخت و وضعیت ودیعه در نسخه فعلی صرفاً نمایشی است.</label>`;
+   const payBtn=document.querySelector('#payModal button[onclick="completePayment()"]');if(payBtn){payBtn.disabled=true;payBtn.dataset.termsLock='1';payBtn.style.opacity='.5';payBtn.style.cursor='not-allowed';}
+   const check=document.getElementById('depositTermsAccepted');check.addEventListener('change',()=>{if(payBtn){payBtn.disabled=!check.checked;payBtn.style.opacity=check.checked?'1':'.5';payBtn.style.cursor=check.checked?'pointer':'not-allowed';}});
+ };
+ const oldComplete=window.completePayment;
+ window.completePayment=function(){if(pendingAction&&pendingAction.type==='rent'){
+   const check=document.getElementById('depositTermsAccepted');if(!check||!check.checked){toast('برای ادامه، تعهدنامه نمایشی ودیعه را تأیید کنید.');return;}
+   pendingAction.depositStatus='پرداخت نمایشی ثبت شد';pendingAction.termsAccepted=true;pendingAction.termsAcceptedAt=Date.now();
+  }
+  oldComplete();
+  const payBtn=document.querySelector('#payModal button[onclick="completePayment()"]');if(payBtn){payBtn.disabled=false;payBtn.style.opacity='1';payBtn.style.cursor='pointer';}
+  const terms=document.getElementById('depositTermsBox');if(terms)terms.remove();
+ };
+ const oldClose=window.closeModal;
+ window.closeModal=function(id){if(id==='payModal'){const b=document.querySelector('#payModal button[onclick="completePayment()"]');if(b){b.disabled=false;b.style.opacity='1';b.style.cursor='pointer';}const t=document.getElementById('depositTermsBox');if(t)t.remove();}oldClose(id)};
+
+ // Persist reports so the demo admin panel can review and resolve them.
+ window.submitReport=function(){
+   const text=(document.getElementById('reportText')?.value||'').trim();if(!text){toast('لطفاً شرح مشکل را بنویسید.');return;}
+   reports.unshift({id:Date.now(),type:document.getElementById('reportType')?.value||'سایر موارد',text,createdAt:Date.now(),status:'در انتظار بررسی',reporter:(window.rentikProfile&&window.rentikProfile.fullName)||'کاربر رنتیک'});
+   write(REPORTS_KEY,reports);closeModal('reportModal');document.getElementById('reportText').value='';toast('گزارش در همین مرورگر ثبت شد.');renderAdmin();
+ };
+
+ function allUsers(){const names=new Set();items.forEach(x=>x.owner&&names.add(x.owner));rentals.forEach(r=>{if(r.item&&r.item.owner)names.add(r.item.owner)});const me=window.rentikProfile&&window.rentikProfile.fullName;if(me)names.add(me);return [...names];}
+ function setAdminTab(tab){activeAdminTab=tab;renderAdmin();}
+ function card(label,value,sub){return `<div class="stat"><strong>${value}</strong><span class="muted">${label}</span>${sub?`<small class="muted" style="display:block;margin-top:5px">${sub}</small>`:''}</div>`}
+ function renderOverview(){
+  const waiting=rentals.filter(r=>!r.returnConfirmed).length;
+  const refund=rentals.filter(r=>r.returnConfirmed).length;
+  return `<div class="stats admin-stats">${card('تعداد کاربران',allUsers().length,'بر اساس داده‌های محلی')}${card('آگهی‌ها',items.length,'آگهی‌های موجود در این مرورگر')}${card('اجاره‌ها',rentals.length,'درخواست‌های ثبت‌شده')}${card('گزارش‌های باز',reports.filter(x=>x.status!=='رسیدگی شد').length,'نیازمند بررسی مدیر')}${card('ودیعه در جریان',waiting,'مبالغ واقعی دریافت نشده‌اند')}${card('در انتظار تعیین تکلیف',refund,'پس از ثبت بازگشت کالا')}</div>
+  <div class="panel" style="margin-top:14px"><h3>خلاصه وضعیت ودیعه‌ها</h3><p class="muted">در این نسخه فقط وضعیت گردش ودیعه ثبت می‌شود؛ هیچ وجهی در حساب رنتیک نگهداری نمی‌شود.</p>${rentals.length?rentals.map(r=>`<div class="admin-row"><div><b>${safeText(r.item?.name||'کالا')}</b><small>${safeText(r.item?.owner||'')}</small></div><div><b>${money(r.item?.deposit||0)}</b><small>${safeText(depositStates[r.id]||r.depositStatus|| (r.returnConfirmed?'در انتظار تعیین تکلیف':'در جریان اجاره'))}</small></div></div>`).join(''):'<div class="empty">هنوز اجاره‌ای ثبت نشده است.</div>'}</div>`;
+ }
+ function renderRentalsAdmin(){return `<div class="panel"><h3>مدیریت اجاره‌ها و وضعیت ودیعه</h3>${rentals.length?rentals.map(r=>`<div class="admin-row admin-row-wrap"><div><b>${safeText(r.item?.name||'کالا')}</b><small>شناسه ${r.id} · ${safeText(r.item?.owner||'')}</small><small>ودیعه: ${money(r.item?.deposit||0)} · ${safeText(r.status||'')}</small></div><div class="admin-actions"><select aria-label="وضعیت ودیعه" onchange="adminSetDeposit(${r.id},this.value)"><option ${((depositStates[r.id]||r.depositStatus||'')==='پرداخت نمایشی ثبت شد')?'selected':''}>پرداخت نمایشی ثبت شد</option><option ${((depositStates[r.id]||'')==='در انتظار بازگشت کالا')?'selected':''}>در انتظار بازگشت کالا</option><option ${((depositStates[r.id]||'')==='در انتظار بررسی مدیر')?'selected':''}>در انتظار بررسی مدیر</option><option ${((depositStates[r.id]||'')==='بازپرداخت نمایشی تأیید شد')?'selected':''}>بازپرداخت نمایشی تأیید شد</option><option ${((depositStates[r.id]||'')==='نیازمند بررسی اختلاف')?'selected':''}>نیازمند بررسی اختلاف</option></select><button class="btn btn-light" onclick="adminRentalDetails(${r.id})">جزئیات</button></div></div>`).join(''):'<div class="empty">هنوز اجاره‌ای ثبت نشده است.</div>'}</div>`}
+ function renderListings(){return `<div class="panel"><h3>مدیریت آگهی‌ها</h3>${items.length?items.map(x=>`<div class="admin-row"><div><b>${x.icon||'📦'} ${safeText(x.name)}</b><small>${safeText(x.owner)} · ${money(x.price)} / روز · ودیعه ${money(x.deposit)}</small></div><div class="admin-actions"><button class="btn btn-light" onclick="adminToggleVip(${x.id})">${x.vip?'حذف VIP':'فعال‌سازی VIP'}</button><button class="btn btn-danger" onclick="adminDeleteItem(${x.id})">حذف آگهی</button></div></div>`).join(''):'<div class="empty">آگهی‌ای وجود ندارد.</div>'}</div>`}
+ function renderReports(){return `<div class="panel"><h3>گزارش‌ها و اختلافات کاربران</h3>${reports.length?reports.map(x=>`<div class="admin-row admin-row-wrap"><div><b>${safeText(x.type)}</b><small>${safeText(x.reporter)} · ${new Date(x.createdAt).toLocaleDateString('fa-IR')}</small><p style="margin:8px 0;line-height:1.8">${safeText(x.text)}</p><small>وضعیت: ${safeText(x.status)}</small></div><div class="admin-actions"><button class="btn ${x.status==='رسیدگی شد'?'btn-light':'btn-primary'}" onclick="adminResolveReport(${x.id})">${x.status==='رسیدگی شد'?'رسیدگی شد':'علامت‌گذاری به‌عنوان رسیدگی‌شده'}</button></div></div>`).join(''):'<div class="empty">گزارشی ثبت نشده است.</div>'}</div>`}
+ function renderUsers(){const users=allUsers();return `<div class="panel"><h3>کاربران شناسایی‌شده در داده‌های محلی</h3><div class="notice gold">این فهرست احراز هویت واقعی نیست؛ فقط نام‌های موجود در آگهی‌ها، اجاره‌ها و پروفایل همین مرورگر را نشان می‌دهد.</div>${users.length?users.map(name=>`<div class="admin-row"><div><b>${safeText(name)}</b><small>${blocked.includes(name)?'وضعیت نمایشی: مسدود':'وضعیت نمایشی: فعال'}</small></div><button class="btn ${blocked.includes(name)?'btn-light':'btn-danger'}" onclick="adminToggleUser('${encodeURIComponent(name)}')">${blocked.includes(name)?'رفع مسدودی نمایشی':'مسدودسازی نمایشی'}</button></div>`).join(''):'<div class="empty">کاربری پیدا نشد.</div>'}</div>`}
+ function renderReviews(){const list=read('rentik_reviews_v1',[]);return `<div class="panel"><h3>نظرات و امتیازها</h3>${list.length?list.slice().sort((a,b)=>b.createdAt-a.createdAt).map(x=>`<div class="admin-row admin-row-wrap"><div><b>${'★'.repeat(Number(x.score)||0)} ${safeText(x.itemName)}</b><small>${safeText(x.authorName)} برای ${safeText(x.ownerName)}</small><p style="margin:7px 0">${safeText(x.text||'بدون متن')}</p></div><button class="btn btn-danger" onclick="adminDeleteReview('${encodeURIComponent(x.id)}')">حذف نظر</button></div>`).join(''):'<div class="empty">هنوز نظری ثبت نشده است.</div>'}</div>`}
+ window.renderAdmin=function(){const host=document.getElementById('adminDashboard');if(!host)return;const tabs=[['overview','نمای کلی'],['rentals','اجاره و ودیعه'],['listings','آگهی‌ها'],['users','کاربران'],['reports','گزارش‌ها'],['reviews','نظرات']];let body=activeAdminTab==='overview'?renderOverview():activeAdminTab==='rentals'?renderRentalsAdmin():activeAdminTab==='listings'?renderListings():activeAdminTab==='users'?renderUsers():activeAdminTab==='reports'?renderReports():renderReviews();host.innerHTML=`<div class="admin-tabs">${tabs.map(([id,label])=>`<button class="tab ${activeAdminTab===id?'active':''}" onclick="adminTab('${id}')">${label}</button>`).join('')}</div>${body}`;};
+ window.adminTab=setAdminTab;
+ window.adminSetDeposit=function(id,value){depositStates[id]=value;const r=rentals.find(x=>Number(x.id)===Number(id));if(r)r.depositStatus=value;write(ADMIN_DEPOSITS_KEY,depositStates);if(typeof saveRentals==='function')saveRentals();toast('وضعیت ودیعه به‌صورت نمایشی تغییر کرد.');renderAdmin();};
+ window.adminRentalDetails=function(id){const r=rentals.find(x=>Number(x.id)===Number(id));if(!r)return;alert('کالا: '+(r.item?.name||'')+'\nودیعه: '+(r.item?.deposit||0)+' تومان\nوضعیت: '+(depositStates[id]||r.depositStatus||r.status)+'\nتأیید تحویل: '+(r.deliveryConfirmed?'بله':'خیر')+'\nتأیید بازگشت: '+(r.returnConfirmed?'بله':'خیر')+'\n\nاین اطلاعات صرفاً نمایشی است.');};
+ window.adminToggleVip=function(id){const x=items.find(x=>Number(x.id)===Number(id));if(!x)return;x.vip=!x.vip;renderItems();renderAdmin();};
+ window.adminDeleteItem=function(id){if(!confirm('این آگهی از فهرست محلی حذف شود؟'))return;items=items.filter(x=>Number(x.id)!==Number(id));renderItems();renderAdmin();toast('آگهی از نسخه محلی حذف شد.');};
+ window.adminResolveReport=function(id){const x=reports.find(x=>Number(x.id)===Number(id));if(x){x.status='رسیدگی شد';write(REPORTS_KEY,reports);renderAdmin();}};
+ window.adminToggleUser=function(encoded){const name=decodeURIComponent(encoded);blocked=blocked.includes(name)?blocked.filter(x=>x!==name):[...blocked,name];write(BLOCKED_KEY,blocked);renderAdmin();toast('وضعیت کاربر در پیش‌نمایش تغییر کرد.');};
+ window.adminDeleteReview=function(encoded){const id=decodeURIComponent(encoded);if(!confirm('این نظر از حافظه همین مرورگر حذف شود؟'))return;const list=read('rentik_reviews_v1',[]).filter(x=>String(x.id)!==id);write('rentik_reviews_v1',list);if(typeof renderItems==='function')renderItems();renderAdmin();toast('نظر از نسخه محلی حذف شد.');};
+ // Owner-only demo access. This is a front-end lock for the prototype, not production authentication.
+ const OWNER_PASSWORD='Rentik@1405'; // Change this value before sharing the project.
+ const OWNER_SESSION_KEY='rentik_owner_session_v1';
+ let ownerUnlocked=sessionStorage.getItem(OWNER_SESSION_KEY)==='authorized';
+ function syncOwnerUI(){
+  document.querySelectorAll('[data-page="admin"]').forEach(el=>{el.style.display=ownerUnlocked?'':'none';});
+  const adminPage=document.getElementById('admin');
+  if(adminPage)adminPage.hidden=!ownerUnlocked;
+  const entry=document.getElementById('ownerLoginEntry');
+  if(entry)entry.textContent=ownerUnlocked?'ورود به پنل مدیریت':'ورود مالک';
+ }
+ function openOwnerLogin(){
+  let modal=document.getElementById('ownerLoginModal');
+  if(!modal){
+   modal=document.createElement('div');modal.id='ownerLoginModal';modal.className='modal-back';
+   modal.innerHTML='<div class="modal owner-login-modal"><div class="modal-head"><h3>ورود مالک رنتیک</h3><button class="close" type="button" id="ownerLoginClose">×</button></div><p class="muted" style="line-height:1.9">این بخش فقط برای مالک سایت است. رمز عبور مدیریت را وارد کنید.</p><form id="ownerLoginForm"><div class="field"><label for="ownerPasswordInput">رمز عبور مدیریت</label><input id="ownerPasswordInput" type="password" autocomplete="current-password" required placeholder="رمز عبور"></div><p id="ownerLoginError" class="notice gold" style="display:none">رمز عبور واردشده صحیح نیست.</p><button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px">ورود به پنل مدیریت</button></form></div>';
+   document.body.appendChild(modal);
+   document.getElementById('ownerLoginClose').addEventListener('click',()=>closeModal('ownerLoginModal'));
+   modal.addEventListener('mousedown',e=>{if(e.target===modal)closeModal('ownerLoginModal')});
+   document.getElementById('ownerLoginForm').addEventListener('submit',e=>{
+    e.preventDefault();const val=document.getElementById('ownerPasswordInput').value;
+    if(val!==OWNER_PASSWORD){document.getElementById('ownerLoginError').style.display='block';return;}
+    ownerUnlocked=true;sessionStorage.setItem(OWNER_SESSION_KEY,'authorized');syncOwnerUI();closeModal('ownerLoginModal');document.getElementById('ownerPasswordInput').value='';window.showPage('admin');
+   });
+  }
+  document.getElementById('ownerLoginError').style.display='none';document.getElementById('ownerPasswordInput').value='';openModal('ownerLoginModal');
+  setTimeout(()=>document.getElementById('ownerPasswordInput')?.focus(),80);
+ }
+ window.openOwnerLogin=openOwnerLogin;
+ window.rentikOwnerLogout=function(){ownerUnlocked=false;sessionStorage.removeItem(OWNER_SESSION_KEY);syncOwnerUI();window.showPage('home');toast('از پنل مدیریت خارج شدید.');};
+ const priorShowPage=window.showPage;
+ window.showPage=function(id){
+  if(id==='admin'&&!ownerUnlocked){openOwnerLogin();return;}
+  if(id==='admin'&&document.getElementById('admin'))document.getElementById('admin').hidden=false;
+  priorShowPage(id);if(id==='admin')renderAdmin();
+ };
+ syncOwnerUI();
+ const style=document.createElement('style');style.textContent=`
+ .deposit-terms{border:1px solid #cfe6df;background:#f5fbf9;border-radius:14px;padding:15px;margin:14px 0;color:#314b48;line-height:1.9;font-size:13px}.deposit-terms h4{margin:0 0 8px;color:#0f766e}.deposit-terms ul{padding-right:20px;margin:8px 0}.terms-check{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:10px;background:white;border-radius:10px;font-weight:800}.terms-check input{margin-top:6px;min-width:18px;min-height:18px;accent-color:#0f766e}
+ .admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.admin-tabs .tab{border:1px solid var(--line);background:white}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.admin-row:last-child{border-bottom:0}.admin-row>div:first-child{min-width:0}.admin-row small{display:block;color:var(--muted);margin-top:4px}.admin-row-wrap{align-items:flex-start;flex-wrap:wrap}.admin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-actions select{max-width:230px;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff}.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ @media(max-width:650px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-row{align-items:flex-start;flex-direction:column}.admin-actions{width:100%}.admin-actions select{max-width:100%;flex:1}}
+ `;document.head.appendChild(style);
+ renderAdmin();
 })();
