@@ -1,0 +1,228 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رنتیک | اجاره بین دانشجوها</title><link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin><style>
+:root{--ink:#17243b;--mut:#66758c;--bg:#f3f7f8;--line:#e2ebee;--p:#0f766e;--soft:#e2f4f0;--gold:#f4b544}
+*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#1c1c1e;font:15px/1.8 Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}h2,h3{margin:8px 0;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e5e5ea;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc(50% - 600px))}
+.brand{display:flex;gap:8px;align-items:center;font-size:22px;font-weight:900}.brand i,.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#0f766e,#34c7a5);color:#fff;font-style:normal;flex:none}
+nav a,.chips>*{display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:30px;border:0;background:none;font:600 14px Vazirmatn,Tahoma;color:#6c6c70;cursor:pointer;white-space:nowrap}
+#nav,#actions{display:flex;gap:6px;align-items:center}nav a.on,.chips>.on{background:#e2f4f0;color:#0f766e}#bottom{display:none}
+main{max-width:1232px;margin:auto;padding:22px 16px;min-height:75vh}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff;border-radius:28px;padding:28px;background:linear-gradient(115deg,#123047,#0f766e 60%,#34c7a5)}.hero h1{font-size:28px;line-height:1.5;margin:0}.hero input{max-width:560px;border:0;padding:15px}
+.vipb{background:linear-gradient(110deg,#35265e,#7d55bd);margin-bottom:16px}.art{display:flex;color:#ffffffb0}.art svg{width:120px;height:120px;stroke-width:1}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.trust .card{display:flex;gap:10px;align-items:center}.trust svg{color:#0f766e;width:28px;height:28px}.trust small{display:block;color:#6c6c70}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding-bottom:4px}.chips>*{background:#fff;border:1px solid #e5e5ea}#s{width:auto;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{position:relative;background:#fff;border:1px solid #e5e5ea;border-radius:20px;padding:16px;box-shadow:0 6px 20px #12304708}article.card{transition:.2s}article.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #1230471c}
+div.card+div.card,.card.row{margin-bottom:8px}.grid>.card{margin:0}
+.pic{margin-bottom:10px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#e2f4f0,#f4fbf9);display:grid;place-items:center;color:#0f766e}.pic img{width:100%;height:100%;object-fit:cover}.pic svg{width:56px;height:56px}
+.fav,.vip{position:absolute;top:26px}.fav{left:26px;border:0;background:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}.fav.on{color:#e45e68}.fav.on svg{fill:currentColor}.vip{right:26px;background:#f4b544;border-radius:8px;padding:0 10px;font-size:12px;font-weight:900}
+.price{color:#0f766e;font-size:17px}.mut{color:#6c6c70;font-size:13px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e5e5ea;padding-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.row select{width:auto}
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;border:0;border-radius:12px;padding:9px 16px;min-height:44px;background:#0f766e;color:#fff;font:600 14px Vazirmatn,Tahoma;cursor:pointer}.btn.alt{background:#edf2f5;color:#1c1c1e}.btn.red{background:#fff0f1;color:#b92f40}.btn:disabled{opacity:.6}
+input,select,textarea{width:100%;font:16px Vazirmatn,Tahoma;padding:10px 12px;border:1px solid #e5e5ea;border-radius:12px;background:#fff;color:#1c1c1e}form{display:grid;gap:12px;min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{width:min(580px,calc(100% - 20px));max-height:90vh;border:0;border-radius:22px;padding:20px;color:#1c1c1e}dialog::backdrop{background:#0e193b99}.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}.err{color:#b92f40;margin:0}
+.note,.st{display:inline-block;background:#fff3d9;color:#805500;border-radius:12px;padding:6px 12px;margin-bottom:8px}.st.active{background:#e2f4f0;color:#0f766e}.st.rejected{background:#fff0f1;color:#b92f40}.badge{background:#e2f4f0;border-radius:20px;padding:2px 10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;list-style-position:inside}.steps li{background:#fff;border-radius:12px;padding:10px;font-size:13px}
+#toast{position:fixed;bottom:90px;left:16px;right:16px;margin:auto;max-width:420px;background:#1c1c1e;color:#fff;padding:12px;border-radius:12px;text-align:center;display:none;z-index:9}
+footer{text-align:center;padding:24px 16px;color:#6c6c70;font-size:12px}:focus-visible{outline:3px solid #f4b544}
+@media(max-width:850px){#nav,.art{display:none}.trust,.steps{grid-template-columns:1fr 1fr}body{padding-bottom:76px}#bottom{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fff;border-top:1px solid #e5e5ea;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}#bottom a{flex-direction:column;gap:2px;font-size:11px;padding:6px 0;border-radius:14px}}
+@media(max-width:480px){.trust{gap:8px}.trust .card{padding:10px;font-size:12px}.two{grid-template-columns:1fr}main{padding:14px 12px}}
+dialog:not([open]){display:none}dialog.fb{position:fixed;top:5vh;left:0;right:0;margin:auto;z-index:20;overflow:auto;background:#fff;box-shadow:0 0 0 100vmax #0e193b99}
+.marq{direction:ltr;overflow:hidden;margin:12px 0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.track button{direction:rtl;margin-right:10px;padding:8px 24px;border-radius:30px;border:1px solid #e5e5ea;background:#fff;color:#6c6c70;font:600 14px Vazirmatn,Tahoma;white-space:nowrap;cursor:pointer;transition:.25s}
+.track button:hover,.track button.on{background:#0f766e;color:#fff;transform:translateY(-2px)}
+.marq:hover .track,.marq:active .track,.marq:focus-within .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(min-width:700px){.hero{padding:48px}.hero h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}.track button[tabindex]{display:none}}
+:root{--bg:#f2f2f7;--line:#e5e5ea;--ink:#1c1c1e;--mut:#6c6c70}
+body{font-family:-apple-system,BlinkMacSystemFont,Vazirmatn,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+header,#bottom{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.card,.menu{border:0;border-radius:22px}.btn{border-radius:16px}.btn:active,.menu a:active,#bottom>*:active{transform:scale(.95)}.btn,.menu a,#bottom>*{transition:transform .2s,background .2s}
+input,select,textarea{border-color:transparent;background:#efeff4}.big{width:100%;min-height:54px;margin:8px 0;font-size:16px}.white{background:#fff;color:#0f766e;justify-self:start;margin:10px 0}
+.me{text-align:center}.me .avatar{margin:auto;width:84px;height:84px;border-radius:50%;font-size:34px}.me,.me~*,.back,.back~*{max-width:620px;margin-left:auto;margin-right:auto}.back{display:block;color:#0f766e;font-weight:700}
+.menu{background:#fff;overflow:hidden}.menu a{display:flex;gap:12px;align-items:center;padding:13px 16px}.menu a+a{border-top:1px solid #e5e5ea}.menu div{flex:1}.menu small{display:block;color:#6c6c70}.menu i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff}.menu em{font-style:normal;color:#aeaeb2;font-size:24px}
+.c1{background:#007aff}.c2{background:#ff9500}.c3{background:#34c759}.c4{background:#ff2d55}
+#bottom .plus{border:0;background:none;font:700 11px Vazirmatn,Tahoma;color:#0f766e;display:flex;flex-direction:column;align-items:center;cursor:pointer}.plus i{width:46px;height:46px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:#0f766e;color:#fff;box-shadow:0 6px 18px #0f766e66}
+@media(max-width:850px){#bottom{grid-template-columns:repeat(5,1fr)}#actions .btn:not(.alt){display:none}}
+main.in{animation:page .4s cubic-bezier(.2,.8,.2,1) backwards}
+.grid>.card,.menu,.trust>.card{animation:up .55s cubic-bezier(.2,.9,.3,1.2) backwards}.grid>:nth-child(2),.trust>:nth-child(2){animation-delay:.07s}.grid>:nth-child(3),.trust>:nth-child(3){animation-delay:.14s}.grid>:nth-child(n+4){animation-delay:.2s}
+dialog[open]{animation:sheet .4s cubic-bezier(.2,.9,.2,1)}.fav.on svg{animation:pop .4s}.art svg{animation:float 4s ease-in-out infinite}.art svg+svg{animation-delay:-2s}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0}dialog.fb{top:auto;bottom:0}}
+@keyframes page{from{opacity:0;transform:translateX(-24px)}}@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}}@keyframes sheet{from{opacity:.4;transform:translateY(60%)}}@keyframes pop{50%{transform:scale(1.5)}}@keyframes float{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;background:radial-gradient(circle at 10% 110%,#bef26466,transparent 45%),radial-gradient(circle at 85% -20%,#22d3ee77,transparent 50%),#0b2b33;box-shadow:0 18px 40px #0b2b3333}
+.hero h1{font-weight:900}.hero.mini{margin-bottom:16px}.vipb{background:linear-gradient(120deg,#2b1b52,#7c4dcc)}
+header,#bottom{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 18px #0b2b3310}
+.card{box-shadow:0 8px 24px #0b2b3312}article.card{transition:transform .2s}.marq{-webkit-mask-image:none;mask-image:none}
+main>h2{border-right:5px solid #84cc16;padding-right:10px}.price{display:inline-block;background:#e6f7f2;border-radius:10px;padding:2px 10px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick a{background:#0b2b33;color:#d9f99d;border-radius:18px;padding:16px 8px;text-align:center;font-weight:700}
+.quick a:nth-child(even){background:#d9f99d;color:#0b2b33}
+.step b{width:40px;height:40px;border-radius:12px;background:#0b2b33;color:#bef264;display:flex;align-items:center;justify-content:center}
+details{margin-bottom:10px}summary{font-weight:700;cursor:pointer;min-height:32px}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}.detail .pic{margin:0;aspect-ratio:4/3}.back2{display:inline-block;margin-bottom:10px;color:#0f766e;font-weight:700}
+.links{display:flex;flex-wrap:wrap;justify-content:center}.links a{padding:6px 12px;font-weight:700}
+main{overflow:hidden}.grid>*,.detail>*{min-width:0}h1,h3,p{overflow-wrap:break-word;word-wrap:break-word}
+@media(max-width:850px){.detail{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.shop{grid-template-columns:1fr 1fr;gap:10px}.shop .card{padding:9px}.shop h3{font-size:14px}.shop .price{font-size:13px;padding:2px 6px}.shop .foot .btn{width:100%;font-size:12px;padding:6px}.shop .fav,.shop .vip{top:14px}.shop .fav{left:14px;width:34px;height:34px}.shop .vip{right:14px}}
+@media(max-width:359px){.grid.shop{grid-template-columns:1fr}}
+@supports not (display:grid){.grid,.trust,.quick{display:flex;flex-wrap:wrap}.grid>*,.trust>*,.quick>*{width:100%;margin-bottom:10px}}
+@font-face{font-family:'Vazirmatn';src:url('fonts/vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body,button,input,select,textarea{font-family:Vazirmatn,Tahoma,sans-serif!important}
+
+/* Navigation feedback + dedicated authentication screen */
+.page-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(244,248,249,.78);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.page-loader.show{opacity:1;visibility:visible}
+.loader-card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;padding:24px 30px;border-radius:22px;box-shadow:0 18px 60px #0b2b3326;color:#123047;min-width:220px}
+.loader-card small{color:#718096;font-size:12px}
+.spinner{width:42px;height:42px;border:4px solid #d9efeb;border-top-color:#0f766e;border-left-color:#34c7a5;border-radius:50%;animation:rentikSpin .75s linear infinite}
+@keyframes rentikSpin{to{transform:rotate(360deg)}}
+.auth-wrap{min-height:calc(100vh - 210px);display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;max-width:1000px;margin:12px auto}
+.auth-visual{position:relative;overflow:hidden;border-radius:30px;padding:42px;color:#fff;background:radial-gradient(circle at 15% 85%,#bef26455,transparent 32%),radial-gradient(circle at 90% 10%,#22d3ee55,transparent 35%),linear-gradient(145deg,#092d38,#0f766e 68%,#123047);display:flex;flex-direction:column;justify-content:space-between;min-height:540px;box-shadow:0 24px 55px #0b2b3325}
+.auth-logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:900}.auth-logo i{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:#d9f99d;color:#0b2b33;font-style:normal}
+.auth-visual h1{font-size:clamp(30px,4vw,48px);line-height:1.45;margin:24px 0 12px}.auth-visual p{color:#e2f4f0;font-size:16px;max-width:420px}
+.auth-orbit{position:absolute;left:-65px;bottom:80px;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.auth-quote{position:relative;background:#ffffff16;border:1px solid #ffffff25;border-radius:18px;padding:16px;max-width:380px}
+.auth-panel{background:#fff;border:1px solid #e2ebee;border-radius:30px;padding:clamp(22px,4vw,42px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 18px 50px #1230470c}
+.auth-panel h2{font-size:27px;margin:0 0 4px;color:#123047}.auth-panel .sub{color:#718096;margin:0 0 22px;font-size:13px}
+.auth-panel form{gap:14px}.auth-panel label{font-weight:700;font-size:13px;color:#334155}.auth-panel input{margin-top:6px;min-height:50px;background:#f5f8f8;border:1px solid #e1e9e9}.auth-panel input:focus{background:#fff;border-color:#0f766e;outline:3px solid #0f766e18}
+.auth-submit{width:100%;min-height:54px;background:linear-gradient(110deg,#0b5554,#0f766e 60%,#20a58e);box-shadow:0 10px 22px #0f766e30;font-size:16px}
+.auth-switch{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;color:#718096;font-size:13px;margin-top:16px}
+.auth-switch a,.auth-code{color:#0f766e;font-weight:800}
+.auth-code{display:block;text-align:center;margin-top:14px;padding:10px;border:1px solid #d9efeb;border-radius:13px;background:#f3fbf8}
+.auth-error{color:#b92f40;background:#fff1f2;border-radius:10px;padding:8px 10px;min-height:0;font-size:12px}
+.auth-perks{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.auth-perks span{font-size:12px;color:#d9f99d;background:#ffffff12;border:1px solid #ffffff22;border-radius:30px;padding:6px 11px}
+@media(max-width:760px){.auth-wrap{grid-template-columns:1fr;min-height:0}.auth-visual{min-height:220px;padding:24px}.auth-visual h1{font-size:27px;margin:16px 0 6px}.auth-visual p{font-size:13px}.auth-quote,.auth-orbit{display:none}.auth-panel{padding:24px;border-radius:24px}.page-loader{padding:18px}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style></head>
+<body><header><a class="brand" href="#home"><i>↗</i>رنتیک</a><nav id="nav"></nav><div id="actions"></div></header><main id="app"></main><nav id="bottom"></nav><dialog id="dlg"></dialog><div id="toast" role="status"></div><div id="pageLoader" class="page-loader" aria-live="polite" aria-hidden="true"><div class="loader-card"><span class="spinner"></span><b>در حال جابه‌جایی بین صفحه‌ها…</b><small>رنتیک در حال آماده‌سازی است</small></div></div>
+<footer><p class="links"><a href="#guide">راهنما</a><a href="#faq">سوالات متداول</a><a href="#rules">قوانین و امنیت</a><a href="#about">درباره ما</a></p>رنتیک · پرداخت آنلاین ندارد؛ مبلغ و ودیعه هنگام تحویل بین دو طرف رد و بدل می‌شود.</footer><script>
+const BASE=location.pathname.replace(/\/(index\.(php|html))?$/,''),API=BASE+'/index.php/api';
+const $=s=>document.querySelector(s),app=$('#app');
+let token=localStorage.getItem('rentik_token')||'',me=null,list=[];let routeVersion=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>Number(n||0).toLocaleString('fa-IR')+' تومان';
+const day=d=>new Date(d).toLocaleDateString('fa-IR');
+const P={home:'M3 11l9-8 9 8M5 10v10h14V10',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',plus:'M12 5v14M5 12h14',swap:'M4 8h15l-4-4M20 16H5l4 4',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',box:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const ST={pending:'در انتظار بررسی',active:'منتشرشده',rejected:'رد شده',hidden:'مخفی',approved:'تأییدشده',returned:'بازگشته',cancelled:'لغوشده'};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',4000)}
+async function api(path,body,method){
+  const h={'Content-Type':'application/json'};if(token){h.Authorization='Bearer '+token;h['X-Rentik-Token']=token}
+  const r=await fetch(API+path,{method:method||(body?'POST':'GET'),headers:h,body:body&&JSON.stringify(body)});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d)throw Error((d&&d.error)||'پاسخ سرور درست نیست.');return d}
+const run=async f=>{try{await f()}catch(e){toast(e.message)}};
+const field=(n,label,type='text',v='',req=true)=>`<label>${label}<input name="${n}" type="${type}" value="${esc(v)}" ${req?'required':''}></label>`;
+const cats=['دیجیتال','آموزشی','ورزشی','ابزار','سایر'];
+function photo(file){return new Promise((ok,no)=>{if(!file||!file.size)return ok(null);const i=new Image();i.onload=()=>{const s=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>no(Error('این عکس باز نشد.'));i.src=URL.createObjectURL(file)})}
+let favs=[];try{favs=JSON.parse(localStorage.getItem('rentik_favorites'))||[]}catch(e){}
+let cat='',q='',sort='new';const dlg=$('#dlg');
+if(!dlg.showModal){dlg.showModal=()=>{dlg.setAttribute('open','');dlg.className='fb'};dlg.close=()=>dlg.removeAttribute('open')}
+Object.assign(P,{heart:'M12 20s-8-5-8-11a4.500 4.500 0 018-2.500 4.500 4.500 0 018 2.500c0 6-8 11-8 11z',star:'M12 3l3 6 6 1-4.500 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',camera:'M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6z',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'});
+const isVip=x=>x.vip&&(!x.vipUntil||x.vipUntil*1000>Date.now());
+const pic=x=>`<div class="pic">${x.image?`<img src="${BASE}/index.php${esc(x.image)}" alt="${esc(x.title)}" loading="lazy">`:icon('box')}</div>`;
+const card=x=>`<article class="card"><a href="#item/${x.id}">${pic(x)}</a>${isVip(x)?'<span class="vip">ویژه</span>':''}<button class="fav ${favs.includes(x.id)?'on':''}" data-a="fav" data-id="${x.id}" aria-label="علاقه‌مندی">${icon('heart')}</button><h3>${esc(x.title)}</h3><b class="price">${money(x.dailyPrice)}<small> / روز</small></b><p class="mut">${esc(x.category)}، ودیعه ${money(x.deposit)}</p><div class="foot"><span class="mut">${esc(x.ownerName)}${x.rating?`، ${x.rating.toLocaleString('fa-IR')} از ۵`:''}</span><button class="btn" data-a="open" data-id="${x.id}">مشاهده و اجاره</button></div></article>`;
+const cards=(a,empty='موردی پیدا نشد.')=>a.length?`<div class="grid shop">${a.map(card).join('')}</div>`:`<p class="card">${empty}</p>`;
+function form(fn,root=app){const f=root.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button:not([type=button])'),er=f.querySelector('.err'),t=b.textContent;b.disabled=true;b.textContent='کمی صبر کن…';try{await fn(Object.fromEntries(new FormData(f)))}catch(x){er?er.textContent=x.message:toast(x.message)}b.disabled=false;b.textContent=t}}
+function modal(title,html){dlg.oninput=null;dlg.innerHTML=`<div class="mh"><h2>${title}</h2><button class="btn alt" data-a="close">بستن</button></div>${html}`;if(!dlg.hasAttribute('open'))dlg.showModal()}
+function openLogin(reg){modal(reg?'ساخت حساب':'ورود به رنتیک',`<form>${reg?field('name','نام و نام خانوادگی')+field('phone','شماره تماس','tel')+field('faculty','دانشکده','text','',false):''}${field('email','ایمیل','email')}${field('password','رمز (حداقل ۸ نویسه)','password')}<p class="err"></p><button class="btn">${reg?'ثبت‌نام':'ورود'}</button><button type="button" class="btn alt" id="sw">${reg?'حساب دارم':'حساب ندارم، ثبت‌نام'}</button></form>`);
+  $('#sw').onclick=()=>openLogin(!reg);
+  $('#sw').insertAdjacentHTML('afterend','<button type="button" class="btn alt" id="bycode">ورود با کد ایمیل (بدون رمز)</button>');$('#bycode').onclick=()=>openCode();
+  form(async v=>{const d=await api('/auth/'+(reg?'register':'login'),v);token=d.token;me=d.user;localStorage.setItem('rentik_token',token);dlg.close();toast('خوش آمدی '+me.name);route()},dlg)}
+function openCode(email){modal('ورود با کد ایمیل',`<form>${email?`<p>کد ۶ رقمی به ${esc(email)} فرستاده شد. پوشه‌ی اسپم را هم ببین.</p>`+field('code','کد ورود'):field('email','ایمیل','email')}<p class="err"></p><button class="btn">${email?'ورود':'فرستادن کد'}</button></form>`);
+  form(async v=>{if(!email){await api('/auth/code',v);return openCode(v.email)}const d=await api('/auth/verify',{email,code:v.code});token=d.token;me=d.user;localStorage.setItem('rentik_token',token);dlg.close();toast('خوش آمدی');if(!me.phone)location.hash='profile/edit';route()},dlg)}
+function openAdd(){if(!me){location.hash='login';return;}modal('ثبت آگهی جدید',`<form>${field('title','نام کالا')}<label>دسته‌بندی<select name="category">${cats.map(c=>`<option>${c}</option>`).join('')}</select></label><div class="two">${field('dailyPrice','اجاره روزانه (تومان)','number')}${field('deposit','ودیعه (تومان)','number')}</div><label>توضیحات و محل تحویل<textarea name="description" rows="3" required></textarea></label><label>تصویر کالا<input name="photo" type="file" accept="image/*"></label><p class="err"></p><button class="btn">ثبت آگهی</button></form>`);
+  form(async v=>{v.imageData=await photo(v.photo);delete v.photo;await api('/listings',v);location.hash='profile/ads';await route();modal('آگهی ثبت شد',`<p>آگهی «${esc(v.title)}» ذخیره شد و <b>در انتظار تأیید مدیر</b> است. وضعیتش را در «آگهی‌های من» می‌بینی؛ بعد از تأیید وارد بازار می‌شود.</p><button class="btn" data-a="close">باشه</button>`)},dlg)}
+async function itemPage(id){const version=routeVersion;list=(await api('/listings')).listings;if(version!==routeVersion)return;const x=list.find(i=>i.id===id);if(!x){app.innerHTML='<p class="card">این آگهی در دسترس نیست.</p>';return}const t=new Date().toLocaleDateString('en-CA'),own=(me&&me.id)===x.ownerId;
+  app.innerHTML=`<a class="back2" href="#home">› بازگشت به بازار</a><div class="detail">${pic(x)}<div class="card"><h1>${esc(x.title)}</h1><p class="mut">${esc(x.category)}، از ${esc(x.ownerName)}</p><p>${esc(x.description)}</p><p><b class="price">${money(x.dailyPrice)} / روز</b> <span class="mut">ودیعه ${money(x.deposit)}</span></p>${own?'<p class="note">این آگهی خودت است.</p>':`<form><div class="two">${field('startDate','از تاریخ','date',t)}${field('endDate','تا تاریخ','date')}</div><b id="sum"></b><p class="err"></p><button class="btn">ثبت درخواست اجاره</button></form>`}<button type="button" class="btn alt big" id="share">کپی لینک آگهی</button></div></div><h2>مشابه این</h2>${cards(list.filter(i=>i.category===x.category&&i.id!==id).slice(0,4),'فعلاً مورد مشابهی نیست.')}`;
+  $('#share').onclick=()=>navigator.clipboard?navigator.clipboard.writeText(location.href).then(()=>toast('لینک کپی شد.')):toast(location.href);
+  if(own)return;
+  app.oninput=()=>{const f=app.querySelector('form'),n=(new Date(f.endDate.value)-new Date(f.startDate.value))/864e5;$('#sum').textContent=n>0?`${n.toLocaleString('fa-IR')} روز: ${money(n*x.dailyPrice)} + ودیعه ${money(x.deposit)}`:''};
+  form(async v=>{if(!me){location.hash='login';return}await api('/rentals',{...v,listingId:id});toast('درخواست ثبت شد؛ منتظر تأیید مالک باش.');location.hash='rentals'})}
+const myAds=async()=>me?(await api('/users/me/listings')).listings.filter(x=>x.status!=='deleted'):[];
+function nav(p){const l=(cls)=>[['home','بازار کالا','grid'],['rentals','اجاره‌های من','swap'],['vip','جایگاه VIP','star'],['profile','پروفایل من','user']].map(([h,t,i])=>`<a href="#${h}" class="${p===h?'on':''}">${icon(i)}<span>${t}</span></a>`).join('');$('#nav').innerHTML=l();$('#bottom').innerHTML=l();$('#bottom').children[1].insertAdjacentHTML('afterend',`<button class="plus" data-a="add"><i>${icon('plus')}</i>ثبت آگهی</button>`);
+  $('#actions').innerHTML=`<button class="btn" data-a="add">${icon('plus')}ثبت آگهی</button>${me?`<a class="avatar" href="#profile" aria-label="پروفایل">${esc(me.name[0])}</a>`:'<a class="btn alt" href="#login">ورود</a>'}`}
+const hd=(t,s)=>`<section class="hero mini"><div><h1>${t}</h1><p>${s}</p></div></section>`;
+const acc=a=>a.map(([q,t])=>`<details class="card"><summary>${q}</summary><p>${t}</p></details>`).join('');
+
+function authPage(register=false){
+  if(me){location.hash='profile';return}
+  const title=register?'ساخت حساب کاربری':'خوش برگشتی!';
+  const desc=register?'به جمع دانشجوهایی بپیوند که هوشمندانه‌تر وسایلشان را اجاره می‌کنند.':'وارد حساب رنتیک شو و ادامه‌ی ماجراجویی‌ات را از سر بگیر.';
+  app.innerHTML=`<section class="auth-wrap">
+    <div class="auth-visual"><div class="auth-logo"><i>↗</i>رنتیک</div><div><h1>${register?'هر وسیله، یک فرصت تازه.':'وسایلت منتظر تو هستند.'}</h1><p>بازار امن اجاره‌ی وسایل بین دانشجوها؛ پیدا کن، اجاره بده و تجربه‌ات را با دیگران به اشتراک بگذار.</p><div class="auth-perks"><span>✦ آگهی‌های دانشجویی</span><span>✦ امتیاز دوطرفه</span><span>✦ ودیعه شفاف</span></div></div><div class="auth-quote">«کمتر بخر، هوشمندانه‌تر اجاره کن.»</div><div class="auth-orbit"></div></div>
+    <div class="auth-panel"><div class="auth-logo" style="color:#0f766e;margin-bottom:22px"><i style="background:#e2f4f0;color:#0f766e">↗</i>رنتیک</div><h2>${title}</h2><p class="sub">${desc}</p>
+      <form id="authForm">${register?field('name','نام و نام خانوادگی')+field('phone','شماره تماس','tel')+field('faculty','دانشکده','text','',false):''}${field('email','ایمیل','email')}${field('password','رمز عبور (حداقل ۸ نویسه)','password')}<p class="auth-error err" aria-live="polite"></p><button class="btn auth-submit">${register?'ایجاد حساب و ورود':'ورود به حساب'}</button></form>
+      <div class="auth-switch"><span>${register?'قبلاً عضو رنتیک شدی؟':'هنوز حساب نداری؟'}</span><a href="#${register?'login':'register'}">${register?'وارد شو':'ثبت‌نام کن'}</a></div>
+      <a href="#" class="auth-code" id="authCode">ورود با کد یک‌بارمصرف ایمیل</a>
+      <p class="mut" style="text-align:center;margin-top:18px">با ورود به رنتیک، قوانین استفاده و امنیت را می‌پذیری.</p>
+    </div></section>`;
+  form(async v=>{
+    const d=await api('/auth/'+(register?'register':'login'),v);
+    token=d.token;me=d.user;localStorage.setItem('rentik_token',token);
+    toast('خوش آمدی '+me.name);location.hash='home';
+  },app);
+  $('#authCode').onclick=e=>{e.preventDefault();openCode()};
+}
+const pages={
+login(){authPage(false)},register(){authPage(true)},
+item:itemPage,
+guide(){app.innerHTML=hd('رنتیک چطور کار می‌کند؟','از ثبت‌نام تا پس دادن کالا')+['ثبت‌نام کن و شماره تماست را بنویس.','وسیله را پیدا کن و تاریخ اجاره را انتخاب کن.','بعد از تأیید مالک، شماره‌ی تماس دو طرف نمایش داده می‌شود.','موقع تحویل و بازگشت عکس بگیرید.','به هم امتیاز بدهید.'].map((t,i)=>`<div class="card row step"><b>${(i+1).toLocaleString('fa-IR')}</b><span class="grow">${t}</span></div>`).join('')},
+faq(){app.innerHTML=hd('سوالات متداول','جواب کوتاه و روشن')+acc([['چرا آگهی من در بازار نیست؟','هر آگهی اول باید توسط مدیر تأیید شود. وضعیتش در «آگهی‌های من» دیده می‌شود.'],['پول را کجا پرداخت کنم؟','پرداخت آنلاین نداریم؛ اجاره و ودیعه هنگام تحویل بین دو طرف رد و بدل می‌شود.'],['اگر دیر پس بدهم؟','برای هر روز دیرکرد، ۵٪ اجاره‌ی روزانه جریمه ثبت می‌شود.'],['می‌توانم درخواست را لغو کنم؟','بله، تا قبل از تحویل کالا.']])},
+rules(){app.innerHTML=hd('قوانین و امنیت','قبل از اجاره بخوان')+acc([['تحویل امن','در محل شلوغ دانشگاه قرار بگذارید و کالا را همان‌جا امتحان کنید.'],['ثبت وضعیت','از خط‌وخش‌ها عکس بگیرید و در صفحه‌ی اجاره ثبت کنید.'],['ودیعه','برای تحویل و بازگشت ودیعه رسید بگیرید.'],['کالای ممنوع','کالای غیرقانونی یا خطرناک تأیید نمی‌شود.']])},
+about(){app.innerHTML=hd('درباره‌ی رنتیک','اجاره‌ی وسایل بین دانشجوها')+'<div class="card"><p>رنتیک کمک می‌کند وسیله‌ای را که کم لازم داری نخری و وسیله‌ی بی‌استفاده‌ات درآمد داشته باشد. آگهی‌ها پیش از انتشار بررسی می‌شوند.</p><a class="btn" href="#home">دیدن بازار</a></div>'},
+
+async home(){const version=routeVersion;const[d,mine]=await Promise.all([api('/listings'),myAds()]);if(version!==routeVersion)return;list=d.listings;const wait=mine.filter(x=>x.status==='pending').length;
+  app.innerHTML=`${wait?`<a class="note" href="#profile/ads">${wait.toLocaleString('fa-IR')} آگهی تو ثبت شده و منتظر تأیید است. مشاهده</a>`:''}<section class="hero"><div><h1>چیزی لازم داری؟ لازم نیست بخری!</h1><p>وسایل دانشجویی را از هم‌دانشگاهی‌هایت اجاره کن، با ثبت وضعیت کالا و امتیازدهی دوطرفه.</p><button class="btn white" data-a="add">+ می‌خواهم آگهی ثبت کنم</button><input id="q" type="search" placeholder="مثلاً ماشین‌حساب، دوربین، کتاب" value="${esc(q)}"></div><div class="art">${icon('camera')}${icon('box')}</div></section>
+  <div class="trust">${[['shield','آگهی بررسی‌شده','قبل از انتشار'],['camera','عکس تحویل','قبل و بعد'],['star','امتیاز دوطرفه','پس از اجاره'],['clock','قانون دیرکرد','۵٪ برای هر روز']].map(([i,a,b])=>`<div class="card">${icon(i)}<div><b>${a}</b><small>${b}</small></div></div>`).join('')}</div>
+  <div class="quick"><a href="#guide">راهنمای اجاره</a><a href="#faq">سوالات متداول</a><a href="#rules">قوانین و امنیت</a><a href="#about">درباره ما</a></div><h2>آگهی‌های پیشنهادی</h2><div class="marq"><div class="track">${Array(6).fill(['',...cats]).map((set,i)=>set.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}" ${i?'tabindex="-1"':''}>${c||'همه'}</button>`).join('')).join('')}</div></div><select id="s" aria-label="مرتب‌سازی"><option value="new">ویژه و جدید</option><option value="cheap">ارزان‌ترین</option><option value="top">بالاترین امتیاز</option></select><div id="r"></div>`;
+  $('#s').value=sort;const draw=()=>{q=$('#q').value.trim();sort=$('#s').value;$('#r').innerHTML=cards(list.filter(x=>(!cat||x.category===cat)&&(x.title+' '+x.description).includes(q)).sort((a,b)=>sort==='cheap'?a.dailyPrice-b.dailyPrice:sort==='top'?(b.rating||0)-(a.rating||0):b.vip-a.vip||b.createdAt.localeCompare(a.createdAt)),'هنوز آگهی تأییدشده‌ای نیست.')};
+  app.oninput=draw;app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;app.querySelectorAll('[data-c]').forEach(o=>o.classList.toggle('on',o.dataset.c===cat));draw()});draw()},
+async vip(){const version=routeVersion;const a=(await myAds()).filter(x=>x.status==='active');if(version!==routeVersion)return;app.innerHTML=`<section class="hero vipb"><div><h1>آگهی تو، بالاتر از بقیه</h1><p>آگهی ویژه اول فهرست دیده می‌شود. درخواستت را مدیر بررسی و فعال می‌کند. پرداخت آنلاین نداریم؛ هزینه را با مدیریت تسویه کن.</p></div></section><div class="grid">${[['یک‌روزه',29000],['سه‌روزه',69000],['هفت‌روزه',129000]].map(([n,p])=>`<div class="card">${icon('star')}<h3>VIP ${n}</h3><b class="price">${money(p)}</b></div>`).join('')}</div><h2>انتخاب آگهی</h2>${a.map(x=>`<div class="card row"><b>${esc(x.title)}</b>${isVip(x)?'<span class="note">فعال است</span>':x.vipRequested?'<span class="note">در انتظار بررسی</span>':`<select id="p${x.id}" aria-label="مدت"><option value="1">یک‌روزه</option><option value="3" selected>سه‌روزه</option><option value="7">هفت‌روزه</option></select><button class="btn" data-a="vip" data-id="${x.id}">درخواست</button>`}</div>`).join('')||`<p class="card">${me?'آگهی منتشرشده‌ای نداری.':'برای درخواست، وارد حساب شو.'}</p>`}`},
+async profile(tab){
+  const version=routeVersion;
+  const head={ads:'آگهی‌های من',fav:'علاقه‌مندی‌ها',reviews:'نظرات و امتیازها',edit:'ویرایش مشخصات'};
+  if(!head[tab]){const n=(await myAds()).length;if(version!==routeVersion)return;const row=(href,i,t,s,c)=>`<a href="#${href}"><i class="${c}">${icon(i)}</i><div><b>${t}</b><small>${s}</small></div><em>‹</em></a>`;
+    app.innerHTML=`<div class="me"><span class="avatar">${esc(me.name[0])}</span><h2>${esc(me.name)}</h2><span class="mut">${esc(me.email)}</span></div>${me.phone?'':'<a class="note" href="#profile/edit">شماره تماست را ثبت کن تا بعد از تأیید اجاره بتوانند پیدایت کنند.</a>'}
+    <button class="btn big" data-a="add">${icon('plus')}ثبت آگهی جدید</button><h3>وسایل خودم</h3><div class="menu">${row('profile/ads','box','آگهی‌های من',n.toLocaleString('fa-IR')+' آگهی؛ وضعیت تأیید را اینجا ببین','c1')}${row('vip','star','ویژه کردن آگهی','آگهی‌ات بالای فهرست برود','c2')}</div>
+    <h3>اجاره و اعتبار</h3><div class="menu">${row('rentals','swap','درخواست‌ها و اجاره‌ها','تأیید، تحویل و پس گرفتن کالا','c3')}${row('profile/fav','heart','علاقه‌مندی‌ها','وسایلی که ذخیره کرده‌ای','c4')}${row('profile/reviews','shield','نظرات من','امتیازهایی که گرفته‌ای','c1')}</div>
+    <h3>حساب</h3><div class="menu">${row('profile/edit','user','ویرایش مشخصات','نام، شماره تماس و دانشکده','c3')}</div><button class="btn red big" data-a="logout">خروج از حساب</button>`;return}
+  let body='';
+  if(tab==='ads'){const a=await myAds();if(version!==routeVersion)return;body=a.length?`<div class="grid">${a.map(x=>`<div class="card">${pic(x)}<h3>${esc(x.title)}</h3><span class="st ${x.status}">${ST[x.status]}</span>${x.rejectReason?`<p>دلیل رد: ${esc(x.rejectReason)}</p>`:''}<p>${money(x.dailyPrice)} / روز</p><button class="btn red" data-a="del" data-id="${x.id}">حذف</button></div>`).join('')}</div>`:'<p class="card">هنوز آگهی ثبت نکرده‌ای.</p>'}
+  else if(tab==='fav'){list=(await api('/listings')).listings;if(version!==routeVersion)return;body=cards(list.filter(x=>favs.includes(x.id)),'چیزی ذخیره نکرده‌ای.')}
+  else if(tab==='reviews'){const d=await api('/reviews');if(version!==routeVersion)return;body=d.reviews.map(v=>`<div class="card"><b>${v.score.toLocaleString('fa-IR')} از ۵</b><p>${esc(v.text||'بدون متن')}</p></div>`).join('')||'<p class="card">هنوز امتیازی نگرفته‌ای.</p>'}
+  else body=`<form class="card">${field('name','نام','text',me.name)}${field('phone','شماره تماس (بعد از تأیید اجاره دیده می‌شود)','tel',me.phone)}${field('faculty','دانشکده','text',me.faculty,false)}${field('bio','درباره من','text',me.bio,false)}<button class="btn">ذخیره</button></form>`;
+  app.innerHTML=`<a class="back" href="#profile">› بازگشت به پنل</a><h2>${head[tab]}</h2>${tab==='ads'?'<button class="btn big" data-a="add">ثبت آگهی جدید</button>':''}${body}`;
+  if(tab==='edit')form(async v=>{me=(await api('/users/me',v,'PATCH')).user;toast('ذخیره شد.');route()})},
+async rentals(){const version=routeVersion;const a=(await api('/rentals')).rentals;if(version!==routeVersion)return;app.innerHTML=`<h2>اجاره‌های من</h2><ol class="steps"><li>درخواست<li>تأیید مالک<li>تحویل و عکس<li>بازگشت و امتیاز</ol><p class="note">هر روز دیرکرد، ۵٪ اجاره‌ی روزانه جریمه دارد.</p><div class="grid">${a.map(r=>{const own=r.ownerId===me.id,b=(act,t,c='')=>`<button class="btn ${c}" data-a="${act}" data-id="${r.id}">${t}</button>`;return`<div class="card"><b>${esc(r.listingTitle)}</b> <span class="badge">${r.status==='active'?'در حال اجاره':r.status==='pending'?'منتظر تأیید':ST[r.status]}</span><p class="mut">${own?'اجاره‌کننده':'صاحب کالا'}: ${esc(r.otherName)}${r.otherPhone?` <a href="tel:${esc(r.otherPhone)}">${esc(r.otherPhone)}</a>`:''}<br>${day(r.startDate)} تا ${day(r.endDate)}<br>اجاره ${money(r.dailyPrice*r.days)}، ودیعه ${money(r.deposit)}${r.lateFee?`<br>جریمه دیرکرد ${money(r.lateFee)}`:''}</p>
+  ${['approved','active'].includes(r.status)?['before','after'].map(s=>`<label class="mut">عکس ${s==='before'?'تحویل':'بازگشت'} ${r[s+'Photo']?'(ثبت شده)':''}<input type="file" accept="image/*" data-stage="${s}" data-id="${r.id}"></label>`).join(''):''}
+  <div class="row">${own&&r.status==='pending'?b('approve','تأیید'):''}${['pending','approved'].includes(r.status)?b('cancelled',own?'رد / لغو':'لغو','alt'):''}${own&&r.status==='approved'?b('active','تحویل دادم'):''}${own&&r.status==='active'?b('returned','پس گرفتم'):''}</div>
+  ${r.status==='returned'&&!r.reviewed?`<div class="row"><select id="s${r.id}" aria-label="امتیاز">${[5,4,3,2,1].map(n=>`<option value="${n}">${n.toLocaleString('fa-IR')} از ۵</option>`).join('')}</select>${b(own?'rate-renter':'rate-owner','ثبت امتیاز')}</div>`:''}</div>`}).join('')||'<p class="card">هنوز اجاره‌ای نداری.</p>'}</div>`},
+};
+async function route(){
+  const version=++routeVersion;let[p,id]=(location.hash.slice(1)||'home').split('/');if(!pages[p])p='home';
+  app.oninput=null;nav(p);app.classList.remove('in');void app.offsetWidth;app.classList.add('in');
+  const loader=$('#pageLoader');loader.classList.add('show');loader.setAttribute('aria-hidden','false');
+  if(!me&&['rentals','profile'].includes(p)){app.innerHTML='<div class="card" style="max-width:560px;margin:50px auto;text-align:center;padding:30px"><h2>برای ادامه وارد رنتیک شو</h2><p class="mut">با ورود به حساب می‌توانی اجاره‌ها و پروفایلت را مدیریت کنی.</p><a class="btn" href="#login">ورود / ثبت‌نام</a></div>';if(version===routeVersion){loader.classList.remove('show');loader.setAttribute('aria-hidden','true')}return}
+  try{await pages[p](id)}catch(e){if(version===routeVersion){toast(e.message);app.innerHTML='<div class="card" style="text-align:center">بارگذاری این صفحه با مشکل روبه‌رو شد. <button class="btn" onclick="location.reload()">تلاش دوباره</button></div>'}}
+  finally{if(version===routeVersion){loader.classList.remove('show');loader.setAttribute('aria-hidden','true')}}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id}=b.dataset;run(async()=>{
+  if(a==='logout'){await api('/auth/logout',{}).catch(()=>{});token='';me=null;localStorage.removeItem('rentik_token');location.hash='home';route();return}
+  if(a==='del'){if(!confirm('آگهی حذف شود؟'))return;await api('/listings/'+id,null,'DELETE')}
+  else if(a==='vip'){await api(`/listings/${id}/vip`,{plan:+$('#p'+id).value});toast('درخواست ویژه برای مدیر فرستاده شد.')}
+  else if(a==='open'){location.hash='item/'+id;return}
+  else if(a==='add')return openAdd();
+  else if(a==='login'){location.hash='login';return;}
+  else if(a==='close')return dlg.close();
+  else if(a==='fav'){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];localStorage.setItem('rentik_favorites',JSON.stringify(favs))}
+  else if(a==='approve')await api(`/rentals/${id}/approve`,{});
+  else if(a.startsWith('rate'))await api('/reviews',{rentalId:id,target:a.slice(5),score:+$('#s'+id).value});
+  else await api(`/rentals/${id}/status`,{status:a},'PATCH');
+  route()})});
+app.addEventListener('change',e=>{const i=e.target;if(i.dataset.stage)run(async()=>{await api(`/rentals/${i.dataset.id}/photos`,{stage:i.dataset.stage,imageData:await photo(i.files[0])});route()})});
+addEventListener('hashchange',()=>{scrollTo(0,0);route()});
+(async()=>{if(token)try{me=(await api('/auth/me')).user}catch(e){token=''}route()})();
+</script></body></html>
